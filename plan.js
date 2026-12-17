@@ -1,0 +1,164 @@
+// מחשבון מתקדם: 12 חודשי ברוטו, ליחיד או לבני זוג, עם נקודות זיכוי.
+// הנתונים לשנת 2026 לפי "כל זכות": מדרגות מס להכנסה מעבודה, שווי נקודת זיכוי 2,904 ₪ בשנה,
+// נקודות זיכוי לילדים לפי גיל. החישוב הוא הערכה, לפי ברוטו, בלי הפרשות לפנסיה וזיכויים מיוחדים.
+(function () {
+  const $ = id => document.getElementById(id);
+  const root = $('plan');
+  if (!root) return;
+
+  const BRACKETS = [[84120, 0.10], [120720, 0.14], [228000, 0.20], [301200, 0.31], [560280, 0.35], [721560, 0.47], [Infinity, 0.50]];
+  const POINT = 2904;           // שווי נקודת זיכוי בשנה, 2026
+  const CREDIT = 0.35;          // זיכוי על תרומה, סעיף 46
+  const MIN_YEAR = 207;         // סף שנתי
+  const CAP_SHEKEL = 10354816;  // תקרה בשקלים
+  // נקודות לילד לפי קבוצת גיל: [אם, אב]
+  const KIDS = { k0: [2.5, 2.5], k12: [4.5, 4.5], k3: [3.5, 3.5], k45: [2.5, 2.5], k617: [2, 1], k18: [0.5, 0] };
+  const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  const toNum = s => parseFloat(String(s || '').replace(/[^\d.]/g, '')) || 0;
+  const fmt = n => Math.round(n).toLocaleString('en-US') + ' ₪';
+
+  let couple = false;
+
+  function taxOn(income) {
+    let tax = 0, prev = 0;
+    for (const [top, rate] of BRACKETS) {
+      if (income <= prev) break;
+      tax += (Math.min(income, top) - prev) * rate;
+      prev = top;
+    }
+    return tax;
+  }
+
+  // בניית 12 שדות לכל אדם
+  function buildMonths() {
+    ['a', 'b'].forEach(p => {
+      const box = root.querySelector(`[data-months="${p}"]`);
+      box.innerHTML = MONTHS.map((m, i) => `<label class="pm"><span>${m}</span><input type="text" inputmode="numeric" data-m="${p}${i}" placeholder="0" aria-label="ברוטו ${m}"></label>`).join('');
+    });
+  }
+
+  function personPoints(p) {
+    const fem = root.querySelector(`[data-sex="${p}"].is-on`)?.dataset.v === 'f';
+    let pts = 2.25 + (fem ? 0.5 : 0) + toNum(root.querySelector(`[data-extra="${p}"]`).value);
+    // ילדים: אצל בני זוג האם מקבלת את חלק האם והאב את חלק האב. ביחיד: לפי המין שנבחר.
+    for (const [k, [mom, dad]] of Object.entries(KIDS)) {
+      const n = toNum(root.querySelector(`[data-kid="${k}"]`).value);
+      pts += n * (fem ? mom : dad);
+    }
+    return pts;
+  }
+
+  function person(p) {
+    const months = [...root.querySelectorAll(`[data-m^="${p}"]`)].map(i => toNum(i.value));
+    const income = months.reduce((a, b) => a + b, 0);
+    const filled = months.filter(Boolean).length;
+    const points = personPoints(p);
+    const tax = Math.max(0, taxOn(income) - points * POINT);
+    const capDon = Math.min(CAP_SHEKEL, income * 0.3);
+    const maxBack = Math.min(tax, capDon * CREDIT);
+    return { income, filled, points, tax, maxBack, maxDon: maxBack / CREDIT };
+  }
+
+  function render() {
+    const A = person('a'), B = couple ? person('b') : null;
+    const prev = toNum($('plan-prev').value);
+    const out = $('plan-out');
+    if (!A.income && !(B && B.income)) { out.innerHTML = '<p class="plan__empty">הקלידו את הברוטו מהתלושים, והחישוב יופיע כאן.</p>'; return; }
+    const people = B ? [['בעל', A], ['אישה', B]] : [['אתה', A]];
+    const nameA = B ? root.querySelector('[data-name="a"]').textContent : '';
+    const totalMaxDon = people.reduce((s, [, x]) => s + x.maxDon, 0);
+    const totalBack = people.reduce((s, [, x]) => s + x.maxBack, 0);
+    const room = Math.max(0, totalMaxDon - prev);
+    const roomBack = room * CREDIT;
+
+    const cards = people.map(([label, x], i) => {
+      const nm = B ? root.querySelector(`[data-name="${i ? 'b' : 'a'}"]`).textContent : 'הנתונים שלך';
+      return `<div class="plan__card">
+        <h4>${nm}</h4>
+        <dl>
+          <div><dt>ברוטו בשנה${x.filled && x.filled < 12 ? ` <small>(${x.filled} חודשים)</small>` : ''}</dt><dd>${fmt(x.income)}</dd></div>
+          <div><dt>נקודות זיכוי</dt><dd>${x.points.toLocaleString('en-US')}</dd></div>
+          <div><dt>מס הכנסה בשנה, בערך</dt><dd>${fmt(x.tax)}</dd></div>
+          <div class="is-hi"><dt>עד כמה יכול לחזור מתרומות</dt><dd>${fmt(x.maxBack)}</dd></div>
+        </dl>
+      </div>`;
+    }).join('');
+
+    let advice = '';
+    if (!totalBack) {
+      advice = 'לפי הנתונים לא משולם מס הכנסה, ולכן זיכוי על תרומה לא יחזיר כסף השנה. התרומה עדיין מגיעה במלואה למשפחות.';
+    } else if (B) {
+      const [big, small] = A.maxDon >= B.maxDon ? [['a', A], ['b', B]] : [['b', B], ['a', A]];
+      const bigName = root.querySelector(`[data-name="${big[0]}"]`).textContent;
+      const smallName = root.querySelector(`[data-name="${small[0]}"]`).textContent;
+      advice = `<b>איך הכי משתלם:</b> בני זוג בוחרים על שם מי נרשמת הקבלה. כדאי לרשום קודם על שם ${bigName}, עד ${fmt(big[1].maxDon)} בשנה`;
+      advice += small[1].maxDon > 0 ? `, ואת מה שמעבר לזה על שם ${smallName}, עד עוד ${fmt(small[1].maxDon)}.` : `. ${smallName.replace(/^ה/, 'ל')} לפי הנתונים אין מס לקזז.`;
+    } else {
+      advice = `<b>איך הכי משתלם:</b> כל תרומה עד ${fmt(A.maxDon)} השנה מחזירה לך 35%. שכירים יכולים לבקש שהזיכוי ייכנס כבר בתלוש, דרך האזור האישי באתר רשות המסים.`;
+    }
+    const we = B ? 'תרמתם' : 'תרמת';
+    if (totalBack && prev > 0 && room > 0) advice += ` כבר ${we} השנה ${fmt(prev)}, ולכן נשאר מקום לעוד ${fmt(room)} עם זיכוי, שמחזירים עד ${fmt(roomBack)}.`;
+    if (totalBack && prev > 0 && room <= 0) advice += ` כבר ${we} השנה ${fmt(prev)}, וזה מנצל את כל הזיכוי האפשרי לשנה הזו. תרומה נוספת לא תחזיר מס השנה, אבל היא עדיין מגיעה במלואה למשפחות.`;
+    if (totalBack && prev + room < MIN_YEAR) advice += ` הזיכוי ניתן רק כשסך התרומות בשנה עולה על ${MIN_YEAR} ₪.`;
+
+    let suggest = Math.round(Math.max(0, prev > 0 ? room : totalMaxDon) / 10) * 10;
+    if (suggest < 100) suggest = 540; // אין זיכוי לנצל: מציעים את מסלול שבת מברכים
+    out.innerHTML = `
+      <div class="plan__big">
+        <div><span>אפשר לתרום השנה עם זיכוי מלא עד</span><b class="num">${fmt(prev > 0 ? room : totalMaxDon)}</b></div>
+        <div class="is-gold"><span>וזה מה שיחזור ${B ? 'אליכם' : 'אליך'}</span><b class="num">${fmt(prev > 0 ? roomBack : totalBack)}</b></div>
+      </div>
+      <div class="plan__cards">${cards}</div>
+      <p class="plan__advice">${advice}</p>
+      ${`<a class="btn btn--gold" data-ned data-amount="${suggest}" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218"><span>לתרומה של <b class="num">${fmt(suggest)}</b> לחיים בכבוד</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`}`;
+  }
+
+  function setCouple(v) {
+    couple = v;
+    root.classList.toggle('is-couple', v);
+    root.querySelector('[data-name="a"]').textContent = v ? 'הבעל' : 'אתה';
+    root.querySelector('[data-name="b"]').textContent = 'האישה';
+    root.querySelectorAll('[data-mode-p]').forEach(b => { const on = (b.dataset.modeP === 'couple') === v; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on); });
+    // בני זוג: הראשון גבר והשנייה אישה, לחלוקת נקודות הילדים
+    if (v) {
+      root.querySelectorAll('[data-sex="a"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === 'm'));
+      root.querySelectorAll('[data-sex="b"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === 'f'));
+    }
+    render();
+  }
+
+  buildMonths();
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches('[data-m], #plan-prev')) { const v = toNum(t.value); t.value = v ? Math.round(v).toLocaleString('en-US') : ''; }
+    render();
+  });
+  root.addEventListener('click', e => {
+    const m = e.target.closest('[data-mode-p]');
+    if (m) { setCouple(m.dataset.modeP === 'couple'); return; }
+    const s = e.target.closest('[data-sex]');
+    if (s) { root.querySelectorAll(`[data-sex="${s.dataset.sex}"]`).forEach(b => b.classList.toggle('is-on', b === s)); render(); return; }
+    const f = e.target.closest('[data-fill]');
+    if (f) {
+      const p = f.dataset.fill, inputs = [...root.querySelectorAll(`[data-m^="${p}"]`)];
+      const first = inputs.find(i => toNum(i.value));
+      if (first) inputs.forEach(i => { if (!toNum(i.value)) i.value = first.value; });
+      render(); return;
+    }
+    const k = e.target.closest('[data-kstep]');
+    if (k) {
+      const inp = root.querySelector(`[data-kid="${k.dataset.kid2}"]`);
+      inp.value = Math.max(0, toNum(inp.value) + (+k.dataset.kstep)) || '';
+      render();
+    }
+  });
+  // מילוי מהתלוש: ברוטו חודשי לכל החודשים
+  window.ChaimPlan = {
+    fillMonthly(gross) {
+      if (!gross) return;
+      root.querySelectorAll('[data-m^="a"]').forEach(i => { i.value = Math.round(gross).toLocaleString('en-US'); });
+      render();
+    }
+  };
+  render();
+})();

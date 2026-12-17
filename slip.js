@@ -264,7 +264,10 @@
   $('slip-use').addEventListener('click', () => {
     const taxY = +root.dataset.taxy || 0, incY = +root.dataset.incy || 0;
     if (window.ChaimWiz) window.ChaimWiz.apply({ income: incY, taxPaid: taxY });
-    document.getElementById('wiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ממלאים גם את המחשבון החודשי: ההכנסה השנתית מחולקת ל־12 חודשים
+    if (window.ChaimPlan && incY) window.ChaimPlan.fillMonthly(incY / 12);
+    const to = document.getElementById(window.ChaimPlan && incY ? 'plan' : 'wiz');
+    to.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   window.addEventListener('pagehide', () => { if (ocrWorker) { ocrWorker.terminate(); digWorker.terminate(); } });
 

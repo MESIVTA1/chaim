@@ -22,6 +22,7 @@
 <script src="config.js"></script>
 <script src="content.js" defer></script>
 <script src="slip.js" defer></script>
+<script src="plan.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body>
@@ -143,6 +144,52 @@
           <p class="slip__fine">הערכה לפי החודש שבתלוש, כפול 12. המספרים נשארים רק בדף הזה, ואפשר לתקן אותם ידנית. זה לא ייעוץ מס.</p>
         </div>
       </div>
+    </div>
+
+
+    <div class="plan reveal" id="plan" data-section="מחשבון מתקדם">
+      <div class="plan__head">
+        <span class="slip__new">מחשבון מתקדם</span>
+        <h3 class="plan__h">כמה <em>הכי כדאי</em> לתרום השנה?</h3>
+        <p class="plan__p0">מקלידים את הברוטו מכל תלוש, ומגלים כמה מס אתם משלמים, עד כמה אפשר לתרום עם זיכוי מלא, ועל שם מי הכי משתלם לרשום את הקבלה.</p>
+        <div class="plan__mode" role="radiogroup" aria-label="למי החישוב">
+          <button type="button" class="opt is-on" data-mode-p="single" aria-checked="true">רק אני</button>
+          <button type="button" class="opt" data-mode-p="couple" aria-checked="false">אני ובן/בת הזוג</button>
+        </div>
+      </div>
+      <div class="plan__people">
+          <div class="plan__p" data-person="a">
+            <div class="plan__ph"><b data-name="a">אתה</b>
+              <div class="plan__sex" role="radiogroup" aria-label="מין">
+                <button type="button" class="opt opt--sm is-on" data-sex="a" data-v="m">גבר</button>
+                <button type="button" class="opt opt--sm" data-sex="a" data-v="f">אישה</button>
+              </div>
+            </div>
+            <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
+            <div class="plan__months" data-months="a"></div>
+            <button type="button" class="plan__fill" data-fill="a">אותו סכום בכל החודשים</button>
+            <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, חייל משוחרר, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="a" placeholder="0"></label>
+          </div>
+          <div class="plan__p" data-person="b">
+            <div class="plan__ph"><b data-name="b">האישה</b>
+              <div class="plan__sex" role="radiogroup" aria-label="מין">
+                <button type="button" class="opt opt--sm" data-sex="b" data-v="m">גבר</button>
+                <button type="button" class="opt opt--sm is-on" data-sex="b" data-v="f">אישה</button>
+              </div>
+            </div>
+            <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
+            <div class="plan__months" data-months="b"></div>
+            <button type="button" class="plan__fill" data-fill="b">אותו סכום בכל החודשים</button>
+            <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, חייל משוחרר, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="b" placeholder="0"></label>
+          </div>
+      </div>
+      <div class="plan__kids">
+        <p class="plan__lbl">ילדים <small>(הגיל שהילד מגיע אליו השנה. משפיע על נקודות הזיכוי)</small></p>
+        <div class="plan__kgrid"><div class="plan__kid"><span>נולד השנה</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k0" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k0" placeholder="0" aria-label="נולד השנה"><button type="button" data-kstep="1" data-kid2="k0" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 1 עד 2</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k12" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k12" placeholder="0" aria-label="גיל 1 עד 2"><button type="button" data-kstep="1" data-kid2="k12" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 3</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k3" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k3" placeholder="0" aria-label="גיל 3"><button type="button" data-kstep="1" data-kid2="k3" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 4 עד 5</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k45" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k45" placeholder="0" aria-label="גיל 4 עד 5"><button type="button" data-kstep="1" data-kid2="k45" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 6 עד 17</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k617" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k617" placeholder="0" aria-label="גיל 6 עד 17"><button type="button" data-kstep="1" data-kid2="k617" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 18</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k18" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k18" placeholder="0" aria-label="גיל 18"><button type="button" data-kstep="1" data-kid2="k18" aria-label="עוד">+</button></div></div></div>
+      </div>
+      <label class="plan__prev"><span>כמה כבר תרמתם השנה <small>(לכל המוסדות עם סעיף 46)</small></span><span class="field__in"><input id="plan-prev" type="text" inputmode="numeric" placeholder="0"><i>₪</i></span></label>
+      <div class="plan__out" id="plan-out" aria-live="polite"></div>
+      <p class="plan__fine">הערכה לפי מדרגות המס ושווי נקודת הזיכוי לשנת 2026, מתוך הברוטו בלי הפרשות לפנסיה וזיכויים מיוחדים. בפועל המס יכול להיות מעט נמוך יותר. זה לא ייעוץ מס.</p>
     </div>
 
     <div class="elig__grid">

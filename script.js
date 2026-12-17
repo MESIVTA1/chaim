@@ -72,6 +72,7 @@
       if (a.dataset.method) return openPay({ amount: a.closest('.calc__card') ? calc.amount : 0, method: a.dataset.method });
       if (a.id === 'calc-btn') return openPay({ amount: calc.amount, monthly: calc.monthly });
       if (a.id === 'wiz-btn') return openPay({ amount: wiz.donation });
+      if (a.dataset.amount) return openPay({ amount: toNum(a.dataset.amount) });
       if (card && a.hasAttribute('data-pack')) {
         const title = card.querySelector('.pack__nm').textContent.replace(/\s+/g, ' ').trim();
         return openPay({ amount: toNum(card.querySelector('[data-amount-text]').textContent), title, group: title });
