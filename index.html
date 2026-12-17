@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחשבון החזר מס על תרומות 2026 | חיים בכבוד</title>
+<meta name="description" content="תרומה לחיים בכבוד עד כ&quot;א טבת: 100% מגיע למשפחות, ו־35% חוזר אליך בזיכוי מס לפי סעיף 46. הסליקה מתבצעת בדף עצמו, באמצעות נדרים פלוס." data-edit-meta="seo.description">
+<meta property="og:title" content="כמה מהתרומות שלך השנה חוזר אליך? מחשבון סעיף 46">
+<meta property="og:url" content="https://mesivta1.github.io/chaim/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="בודקים בחצי דקה כמה מס חוזר על כל התרומות של השנה, ואיך מקבלים אותו בפועל. עד כ&quot;א טבת.">
+<meta property="og:image" content="https://mesivta1.github.io/chaim/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#1F3524">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/gevald.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="config.js"></script>
+<script src="content.js" defer></script>
+<script src="slip.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#packs">דלג למסלולי התרומה</a>
+
+<!-- תפריט צף -->
+<header class="nav" id="top">
+  <a class="nav__logo logo logo--has-img" href="#top" aria-label="חיים בכבוד, לראש הדף">
+    <img class="logo__img" src="assets/logo.png" alt="חיים בכבוד" data-edit-img="brand.logo">
+  </a>
+  <nav class="nav__links" aria-label="ניווט בדף">
+    <a href="#elig">מחשבון ההחזר</a>
+    <a href="#packs">מסלולי שותפות</a>
+    <a href="#videos">סרטונים</a>
+    <a href="#how">איך תורמים</a>
+    <a href="#faq">שאלות</a>
+  </nav>
+  <a class="btn btn--gold btn--sm" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">לתרומה</a>
+</header>
+
+<main>
+
+<!-- פתיחה -->
+<section class="hero" data-section="פתיחה">
+  <div class="hero__dots" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__text reveal">
+      <div class="hero__chips">
+        <span class="chip chip--gold" data-edit="hero.eyebrow" data-label="פתיחה, תווית">סוף שנת המס: כ"א טבת תשפ"ז</span>
+        <span class="chip chip--count" id="countdown" hidden></span>
+      </div>
+      <h1 class="title title--hero">
+        <span data-edit="hero.title1" data-label="פתיחה, כותרת שורה 1">100% למשפחות,</span>
+        <em data-edit="hero.title2" data-label="פתיחה, כותרת שורה 2 (מודגשת)">35% חוזר אליך</em>
+      </h1>
+      <p class="hero__lead" data-edit="hero.lead" data-label="פתיחה, משפט הסבר" data-type="long">תרומה ל"חיים בכבוד" עד סוף שנת המס מקנה זיכוי של 35% ממס ההכנסה לפי סעיף 46. המשפחות מקבלות את מלוא הסכום, ואתה מקבל חלק ממנו בחזרה.</p>
+      <div class="hero__btns">
+        <a class="btn btn--gold btn--lg" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">
+          <span data-edit="hero.cta" data-label="פתיחה, כפתור ראשי">לתרומה מאובטחת</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#elig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8 11h1m3 0h1m3 0h0M8 14.5h1m3 0h1m3 0h0M8 18h1m3 0h1"/></svg><span data-edit="hero.cta2" data-label="פתיחה, כפתור משני">כמה חוזר אליך? למחשבון</span></a>
+      </div>
+      <ul class="ticks">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-edit="hero.tick1" data-label="פתיחה, נקודה 1">סליקה מאובטחת כאן בדף, באמצעות נדרים פלוס</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-edit="hero.tick2" data-label="פתיחה, נקודה 2">אישור סעיף 46 בתוקף</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-edit="hero.tick3" data-label="פתיחה, נקודה 3">קבלה לסעיף 46 תגיע למייל בימים הקרובים</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-edit="hero.tick4" data-label="פתיחה, נקודה 4">100% מהתרומה למשפחות</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__media reveal">
+      <div class="hero__ring" aria-hidden="true"></div>
+      <img class="hero__img" src="assets/hero.jpg" alt="הגאון רבי שמואל אליעזר שטרן שליט&quot;א בחלוקת חיים בכבוד" data-edit-img="hero.image">
+      <div class="float float--a"><b class="num" data-edit="hero.f1n" data-label="פתיחה, תגית 1 מספר">700</b><span data-edit="hero.f1t" data-label="פתיחה, תגית 1 טקסט">משפחות</span></div>
+      <div class="float float--b"><b class="num" data-edit="hero.f2n" data-label="פתיחה, תגית 2 מספר">186</b><span data-edit="hero.f2t" data-label="פתיחה, תגית 2 טקסט">מוצרים בכל סל</span></div>
+      <div class="float float--c"><b>35%</b><span>זיכוי מס</span></div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 0 720 80 1080 30 S 1440 20 1440 20 V80 H0Z" fill="currentColor"/></svg>
+</section>
+
+<!-- מי זכאי לזיכוי -->
+<section class="elig" id="elig" data-section="מי זכאי לזיכוי">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-edit="elig.eyebrow" data-label="זכאות, תווית">מחשבון החזר מס על תרומות · 2026</span>
+      <h2 class="title title--lg"><span data-edit="elig.title1" data-label="זכאות, כותרת">כמה מהתרומות שלך</span> <em data-edit="elig.title2" data-label="זכאות, כותרת מודגשת">חוזר אליך השנה?</em></h2>
+      <p class="sec-head__p" data-edit="elig.lead" data-label="זכאות, משפט הסבר">חצי דקה, ותדע כמה מס מגיע לך בחזרה על כל התרומות של השנה, לא רק לחיים בכבוד, ואיך מקבלים אותו בפועל</p>
+    </div>
+
+
+    <div class="slip reveal" id="slip" data-section="קורא התלוש">
+      <div class="slip__txt">
+        <span class="slip__new" data-edit="slip.tag" data-label="תלוש, תווית">חדש</span>
+        <h3 class="slip__h"><span data-edit="slip.h1" data-label="תלוש, כותרת">אין כוח לחשב?</span> <em data-edit="slip.h2" data-label="תלוש, כותרת מודגשת">תעלה תלוש.</em></h3>
+        <p class="slip__p" data-edit="slip.p" data-label="תלוש, טקסט" data-type="long">תלוש שכר אחרון או טופס 106, צילום או קובץ PDF. המחשבון מוצא בו כמה מס הכנסה אתה משלם, ומראה לך כמה מזה יכול לחזור אליך מתרומות.</p>
+        <ul class="slip__priv">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv1" data-label="תלוש, פרטיות 1">הקובץ נקרא רק בתוך הטלפון או המחשב שלך</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv2" data-label="תלוש, פרטיות 2">לא נשלח לשום שרת, ולא נשמר אצל אף אחד</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv3" data-label="תלוש, פרטיות 3">סוגרים את הדף, והכל נמחק</span></li>
+        </ul>
+      </div>
+      <div class="slip__box">
+        <div class="slip__drop" id="slip-drop">
+          <svg class="slip__ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="4"/><path d="M17 15h14M17 22h14M17 29h8"/><circle cx="33" cy="34" r="7" class="slip__ico-c"/><path d="M33 31v6M30 34h6" class="slip__ico-p"/></svg>
+          <b>גרור לכאן את התלוש</b>
+          <span>או בחר:</span>
+          <div class="slip__btns">
+            <label class="btn btn--gold btn--sm"><input type="file" id="slip-cam" accept="image/*" capture="environment" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>צילום</span></label>
+            <label class="btn btn--ghost-dark btn--sm"><input type="file" id="slip-file" accept="image/*,application/pdf,.pdf" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>קובץ PDF או תמונה</span></label>
+          </div>
+          <button type="button" class="slip__demo" id="slip-demo">אין תלוש בהישג יד? נסה עם דוגמה</button>
+        </div>
+        <div class="slip__work" id="slip-work" hidden>
+          <span class="spin" aria-hidden="true"></span>
+          <b id="slip-stage">קורא את התלוש...</b>
+          <div class="slip__bar"><i id="slip-bar"></i></div>
+          <small>הקריאה נעשית כאן, במכשיר שלך</small>
+        </div>
+        <div class="slip__out" id="slip-out" hidden aria-live="polite">
+          <p class="slip__kind" id="slip-kind"></p>
+          <div class="slip__fields">
+            <label class="field"><span class="wiz__label" id="slip-l-tax">מס הכנסה בחודש</span>
+              <span class="field__in"><input id="slip-tax" type="text" inputmode="numeric" autocomplete="off"><i>₪</i></span><small class="slip__found" id="slip-f-tax"></small></label>
+            <label class="field"><span class="wiz__label" id="slip-l-inc">שכר חייב במס בחודש</span>
+              <span class="field__in"><input id="slip-inc" type="text" inputmode="numeric" autocomplete="off"><i>₪</i></span><small class="slip__found" id="slip-f-inc"></small></label>
+          </div>
+          <div class="slip__res" id="slip-res"></div>
+          <div class="slip__acts">
+            <button type="button" class="btn btn--gold" id="slip-use"><span>העבר למחשבון ותכנן תרומה</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="slip-clear">נקה הכל</button>
+          </div>
+          <p class="slip__fine">הערכה לפי החודש שבתלוש, כפול 12. המספרים נשארים רק בדף הזה, ואפשר לתקן אותם ידנית. זה לא ייעוץ מס.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="elig__grid">
+      <div class="explain reveal">
+        <h3 class="explain__h" data-edit="elig.howh" data-label="זכאות, כותרת ההסבר">איך הזיכוי עובד</h3>
+        <ol class="explain__list">
+          <li><span class="explain__n">1</span><div><b data-edit="elig.e1h" data-label="הסבר 1, כותרת">תורמים לעמותה עם אישור סעיף 46</b><p data-edit="elig.e1p" data-label="הסבר 1, טקסט" data-type="long">חיים בכבוד פועלת במסגרת עמותה שמוכרת לצרכי מס לפי סעיף 46.</p></div></li>
+          <li><span class="explain__n">2</span><div><b data-edit="elig.e2h" data-label="הסבר 2, כותרת">מקבלים קבלה על שמך</b><p data-edit="elig.e2p" data-label="הסבר 2, טקסט" data-type="long">ממלאים בטופס שם, תעודת זהות ומייל. הקבלה תגיע למייל בימים הקרובים אחרי התרומה, והתרומה מתעדכנת אוטומטית במערכות.</p></div></li>
+          <li><span class="explain__n">3</span><div><b data-edit="elig.e3h" data-label="הסבר 3, כותרת">המס שלך יורד ב־35% מהתרומה</b><p data-edit="elig.e3p" data-label="הסבר 3, טקסט" data-type="long">זה זיכוי ישיר ממס ההכנסה. על תרומה של 1,000 ₪ משלמים 350 ₪ פחות מס.</p></div></li>
+          <li><span class="explain__n">4</span><div><b data-edit="elig.e4h" data-label="הסבר 4, כותרת">מקבלים בתלוש או בהחזר</b><p data-edit="elig.e4p" data-label="הסבר 4, טקסט" data-type="long">שכירים ופנסיונרים בתלוש המשכורת או בהחזר מס. עצמאים בדוח השנתי.</p></div></li>
+        </ol>
+        <dl class="explain__facts">
+          <div><dt>מינימום בשנה</dt><dd class="num">207 ₪</dd></div>
+          <div><dt>תקרה</dt><dd>30% מההכנסה החייבת</dd></div>
+          <div><dt>אדם פרטי ועוסק</dt><dd class="num">35%</dd></div>
+          <div><dt>חברה בע"מ</dt><dd class="num">23%</dd></div>
+        </dl>
+      </div>
+
+      <div class="wiz reveal" id="wiz">
+        <div class="wiz__q">
+          <span class="wiz__label">1. מי התורם?</span>
+          <div class="wiz__opts" role="radiogroup" aria-label="מי התורם">
+            <button type="button" class="opt is-on" role="radio" aria-checked="true" data-k="who" data-v="person">אדם פרטי או עוסק</button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-k="who" data-v="company">חברה בע"מ</button>
+          </div>
+        </div>
+        <div class="wiz__q" id="wiz-tax">
+          <span class="wiz__label">2. מאיפה ההכנסה שלך?</span>
+          <div class="wiz__opts wiz__opts--4" role="radiogroup" aria-label="סוג ההכנסה">
+            <button type="button" class="opt is-on" role="radio" aria-checked="true" data-k="tax" data-v="salary">שכיר</button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-k="tax" data-v="self">עצמאי</button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-k="tax" data-v="pension">פנסיונר</button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-k="tax" data-v="none">לא משלם מס הכנסה</button>
+          </div>
+        </div>
+        <div class="wiz__q wiz__q--row">
+          <label class="field"><span class="wiz__label" id="wiz-n3">3. כמה כבר תרמת השנה <small>(לכל המוסדות)</small></span>
+            <span class="field__in"><input id="wiz-prev" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><i>₪</i></span></label>
+          <label class="field"><span class="wiz__label" id="wiz-n4">4. כמה תתרום עכשיו לחיים בכבוד</span>
+            <span class="field__in"><input id="wiz-don" type="text" inputmode="numeric" autocomplete="off" value="1,000"><i>₪</i></span></label>
+        </div>
+        <div class="wiz__q">
+          <label class="field"><span class="wiz__label">ההכנסה החייבת שלך בשנה <small>(לא חובה, כדי לבדוק את התקרה)</small></span>
+            <span class="field__in"><input id="wiz-inc" type="text" inputmode="numeric" autocomplete="off" placeholder="למשל 150,000"><i>₪</i></span></label>
+        </div>
+
+        <div class="wiz__res" id="wiz-res" aria-live="polite">
+          <div class="res__top">
+            <span class="res__badge" id="res-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="res-badge-t">זכאי לזיכוי</span></span>
+            <div class="res__nums" id="res-nums">
+              <div class="res__big"><b class="num" id="res-total">350 ₪</b><span>חוזר אליך השנה בסך הכל</span></div>
+              <div><b class="num" id="res-credit">350 ₪</b><span>מהתרומה לחיים בכבוד</span></div>
+              <div><b class="num" id="res-net">650 ₪</b><span>התרומה עולה לך בפועל</span></div>
+            </div>
+          </div>
+          <p class="res__msg" id="res-msg"></p>
+          <div class="res__how"><b>איך מקבלים את הזיכוי:</b><p id="res-how"></p></div>
+          <a class="btn btn--gold btn--block" id="wiz-btn" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">
+            <span>לתרומה של <b class="num" id="wiz-btn-sum">1,000 ₪</b></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </a>
+        </div>
+        <p class="wiz__fine">הערכה כללית לפי כללי סעיף 46 לשנת 2026: סף של 207 ₪ בשנה, ותקרה של 30% מההכנסה החייבת או 10,354,816 ₪, הנמוך מביניהם. זה לא ייעוץ מס. במקרה של ספק כדאי לבדוק עם רואה חשבון.</p>
+      </div>
+    </div>
+
+
+    <div class="back reveal" id="back" data-section="שנים אחורה">
+      <div class="back__txt">
+        <span class="eyebrow" data-edit="back.eyebrow" data-label="שנים אחורה, תווית">כסף שמחכה לך</span>
+        <h3 class="title title--md"><span data-edit="back.h1" data-label="שנים אחורה, כותרת">תרמת בשנים קודמות?</span> <em data-edit="back.h2" data-label="שנים אחורה, כותרת מודגשת">אולי מגיע לך החזר.</em></h3>
+        <p data-edit="back.p" data-label="שנים אחורה, טקסט" data-type="long">על תרומות שלא ביקשת עליהן זיכוי, אפשר להגיש בקשה להחזר מס עד 6 שנים אחורה. על שנת 2020 אפשר לבקש רק עד סוף שנת המס הזו, כ"א טבת.</p>
+        <div class="back__how"><b>איך מבקשים:</b> <span data-edit="back.how" data-label="שנים אחורה, איך מבקשים" data-type="long">מגישים בקשה להחזר מס (טופס 135) באזור האישי באתר רשות המסים, ומצרפים את הקבלות של אותה שנה. אם כבר קיבלת זיכוי על התרומות האלה, הן לא נספרות שוב.</span></div>
+      </div>
+      <div class="back__calc">
+        <div class="back__rows">
+          <div class="back__row" data-y="2020" data-min="190"><span class="back__y num">2020</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2020"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b><em class="back__last">אחרון! עד כ"א טבת</em></div>
+          <div class="back__row" data-y="2021" data-min="190"><span class="back__y num">2021</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2021"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b></div>
+          <div class="back__row" data-y="2022" data-min="190"><span class="back__y num">2022</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2022"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b></div>
+          <div class="back__row" data-y="2023" data-min="200"><span class="back__y num">2023</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2023"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b></div>
+          <div class="back__row" data-y="2024" data-min="207"><span class="back__y num">2024</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2024"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b></div>
+          <div class="back__row" data-y="2025" data-min="207"><span class="back__y num">2025</span>
+            <span class="field__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="סך התרומות" aria-label="סך התרומות בשנת 2025"><i>₪</i></span>
+            <b class="back__r num">0 ₪</b></div>
+        </div>
+        <div class="back__sum"><span>יכול לחזור אליך בסך הכל</span><b class="num" id="back-total">0 ₪</b></div>
+        <p class="back__fine">35% מסך התרומות של כל שנה, כשהסך עבר את סף המינימום של אותה שנה (190 ₪ עד 2022, 200 ₪ ב־2023, 207 ₪ מ־2024). הזיכוי לא יכול לעלות על המס ששילמת באותה שנה. הערכה בלבד, לא ייעוץ מס.</p>
+      </div>
+    </div>
+
+
+    <p class="srcs reveal" id="sources">המחשבונים מבוססים על נתונים מאתר <a href="https://www.kolzchut.org.il/he/%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%91%D7%A9%D7%9C_%D7%AA%D7%A8%D7%95%D7%9E%D7%94_(%D7%A1%D7%A2%D7%99%D7%A3_46)" target="_blank" rel="noopener">כל זכות</a> ומאתר <a href="https://www.gov.il/he/service/confirmation-of-donations" target="_blank" rel="noopener">רשות המסים</a>. החישובים הם הערכה כללית ולא ייעוץ מס, ובמקרה של ספק כדאי לבדוק מול רשות המסים או מול רואה חשבון.</p>
+
+    <div class="didyou reveal" data-section="ידעת">
+      <h3 class="didyou__h"><span data-edit="dy.h1" data-label="ידעת, כותרת">ידעת?</span> <em data-edit="dy.h2" data-label="ידעת, כותרת מודגשת">4 דברים שרוב התורמים מפספסים</em></h3>
+      <div class="didyou__grid">
+        <div class="fact"><b class="fact__n">6</b><div><h4 data-edit="dy.f1h" data-label="ידעת 1, כותרת">שנים אחורה</h4><p data-edit="dy.f1p" data-label="ידעת 1, טקסט" data-type="long">תרמת בשנים קודמות ולא ביקשת זיכוי? אפשר להגיש בקשה להחזר מס על תרומות עד 6 שנים אחורה, עם הקבלות.</p></div></div>
+        <div class="fact"><b class="fact__n">2</b><div><h4 data-edit="dy.f2h" data-label="ידעת 2, כותרת">בני זוג בוחרים</h4><p data-edit="dy.f2p" data-label="ידעת 2, טקסט" data-type="long">אחד מבני הזוג תרם, והשני משלם את המס? בני הזוג יכולים לבחור מי מהם יקבל את הזיכוי.</p></div></div>
+        <div class="fact"><b class="fact__n">₪</b><div><h4 data-edit="dy.f3h" data-label="ידעת 3, כותרת">ישר בתלוש</h4><p data-edit="dy.f3p" data-label="ידעת 3, טקסט" data-type="long">שכירים ופנסיונרים יכולים לקבל את הזיכוי כבר בתלוש, דרך האזור האישי באתר רשות המסים, בלי לחכות לסוף השנה.</p></div></div>
+        <div class="fact"><b class="fact__n">+</b><div><h4 data-edit="dy.f4h" data-label="ידעת 4, כותרת">הכל מצטרף</h4><p data-edit="dy.f4p" data-label="ידעת 4, טקסט" data-type="long">הסף של 207 ₪ הוא לכל התרומות של השנה יחד, לכל המוסדות עם סעיף 46. גם תרומות קטנות נספרות.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sharebox reveal" data-section="שיתוף">
+      <div class="sharebox__txt">
+        <h3 data-edit="sh.h" data-label="שיתוף, כותרת">מכיר מישהו שתורם?</h3>
+        <p data-edit="sh.p" data-label="שיתוף, טקסט">שלח לו את המחשבון. חצי דקה, ויכול להיות שזה יחזיר לו אלפי שקלים.</p>
+      </div>
+      <div class="sharebox__btns">
+        <button type="button" class="btn btn--gold" data-share="native"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שלח לחבר</span></button>
+        <a class="btn btn--ghost-light" data-share="mail" href="mailto:?subject=%D7%9B%D7%9E%D7%94%20%D7%9E%D7%94%D7%AA%D7%A8%D7%95%D7%9E%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A%20%D7%97%D7%95%D7%96%D7%A8%20%D7%90%D7%9C%D7%99%D7%9A%3F"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>במייל</span></a>
+        <button type="button" class="btn btn--ghost-light" data-share="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>העתק קישור</span></button>
+      </div>
+      <p class="sharebox__ok" role="status" hidden>הקישור הועתק. אפשר להדביק ולשלוח</p>
+    </div>
+  </div>
+</section>
+
+<!-- מסלולים -->
+<section class="packs" id="packs" data-section="מסלולי שותפות">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-edit="packs.eyebrow" data-label="מסלולים, תווית">מסלולי שותפות</span>
+      <h2 class="title title--lg"><span data-edit="packs.title1" data-label="מסלולים, כותרת">קח חלק בזכות</span> <em data-edit="packs.title2" data-label="מסלולים, כותרת מודגשת">של מאות משפחות</em></h2>
+      <p class="sec-head__p" data-edit="packs.lead" data-label="מסלולים, משפט הסבר">בחר מסלול, וטופס התשלום ייפתח כאן עם הסכום והמטרה כבר מוכנים</p>
+    </div>
+
+    <div class="packs__grid">
+      <article class="pack pack--featured reveal">
+        <div class="pack__ph"><img src="assets/hall.jpg" alt="" data-edit-img="p3.image" loading="lazy"><span class="pack__crown" data-edit="p3.crown" data-label="מסלול מוביל, תגית">המסלול המוביל</span></div>
+        <div class="pack__body">
+          <h3 class="pack__nm"><span data-edit="p3.k" data-label="מסלול מוביל, מילה ראשונה">פרנס</span> <em data-edit="p3.n" data-label="מסלול מוביל, שם">קמחא דפסחא</em></h3>
+          <p class="pack__tx" data-edit="p3.tx" data-label="מסלול מוביל, תיאור" data-type="long">סלי פסח מלאים ל־18 משפחות: בשר, עופות, דגים, מצות, יין ומוצרי יסוד לכל החג</p>
+          <div class="pack__price">
+            <div class="pack__sum"><b class="num" data-amount-text data-edit="p3.amount" data-label="מסלול מוביל, סכום בשקלים">36,000</b><i>₪</i></div>
+            <div class="pack__net">בפועל אחרי הזיכוי<b class="num" data-net></b></div>
+          </div>
+          <a class="btn btn--gold btn--block" data-ned data-pack href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=36000&amp;NormalDefault=1">לתרומה במסלול הזה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pack reveal">
+        <div class="pack__ph"><img src="assets/shabbat.jpg" alt="" data-edit-img="p1.image" loading="lazy"></div>
+        <div class="pack__body">
+          <h3 class="pack__nm"><span data-edit="p1.k" data-label="מסלול 1, מילה ראשונה">שותף</span> <em data-edit="p1.n" data-label="מסלול 1, שם">לשבת מברכים</em></h3>
+          <p class="pack__tx" data-edit="p1.tx" data-label="מסלול 1, תיאור" data-type="long">סל חודשי מלא למשפחה אחת לקראת שבת מברכים</p>
+          <div class="pack__price">
+            <div class="pack__sum"><b class="num" data-amount-text data-edit="p1.amount" data-label="מסלול 1, סכום בשקלים">540</b><i>₪</i></div>
+            <div class="pack__net">בפועל אחרי הזיכוי<b class="num" data-net></b></div>
+          </div>
+          <a class="btn btn--green btn--block" data-ned data-pack href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=540&amp;NormalDefault=1">לתרומה במסלול הזה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pack reveal">
+        <div class="pack__ph"><img src="assets/pesach.jpg" alt="" data-edit-img="p2.image" loading="lazy"></div>
+        <div class="pack__body">
+          <h3 class="pack__nm"><span data-edit="p2.k" data-label="מסלול 2, מילה ראשונה">שותף</span> <em data-edit="p2.n" data-label="מסלול 2, שם">לקמחא דפסחא</em></h3>
+          <p class="pack__tx" data-edit="p2.tx" data-label="מסלול 2, תיאור" data-type="long">סל פסח מלא, 186 מוצרים, למשפחה אחת</p>
+          <div class="pack__price">
+            <div class="pack__sum"><b class="num" data-amount-text data-edit="p2.amount" data-label="מסלול 2, סכום בשקלים">2,000</b><i>₪</i></div>
+            <div class="pack__net">בפועל אחרי הזיכוי<b class="num" data-net></b></div>
+          </div>
+          <a class="btn btn--green btn--block" data-ned data-pack href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=2000&amp;NormalDefault=1">לתרומה במסלול הזה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pack reveal">
+        <div class="pack__ph"><img src="assets/lev.jpg" alt="" data-edit-img="p4.image" loading="lazy"></div>
+        <div class="pack__body">
+          <h3 class="pack__nm"><span data-edit="p4.k" data-label="מסלול 4, מילה ראשונה">פרנס</span> <em data-edit="p4.n" data-label="מסלול 4, שם">לב ללב</em></h3>
+          <p class="pack__tx" data-edit="p4.tx" data-label="מסלול 4, תיאור" data-type="long">חודש שלם של תמיכה ל־10 אמהות שנשארו לבדן, ולילדיהן</p>
+          <div class="pack__price">
+            <div class="pack__sum"><b class="num" data-amount-text data-edit="p4.amount" data-label="מסלול 4, סכום בשקלים">5,400</b><i>₪</i></div>
+            <div class="pack__net">בפועל אחרי הזיכוי<b class="num" data-net></b></div>
+          </div>
+          <a class="btn btn--green btn--block" data-ned data-pack href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=5400&amp;NormalDefault=1">לתרומה במסלול הזה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pack reveal">
+        <div class="pack__ph"><img src="assets/year.jpg" alt="" data-edit-img="p5.image" loading="lazy"></div>
+        <div class="pack__body">
+          <h3 class="pack__nm"><span data-edit="p5.k" data-label="מסלול 5, מילה ראשונה">שותף</span> <em data-edit="p5.n" data-label="מסלול 5, שם">לשנה שלמה</em></h3>
+          <p class="pack__tx" data-edit="p5.tx" data-label="מסלול 5, תיאור" data-type="long">משפחה אחת כל השנה: סלי שבת מברכים וחלוקות החגים</p>
+          <div class="pack__price">
+            <div class="pack__sum"><b class="num" data-amount-text data-edit="p5.amount" data-label="מסלול 5, סכום בשקלים">10,000</b><i>₪</i></div>
+            <div class="pack__net">בפועל אחרי הזיכוי<b class="num" data-net></b></div>
+          </div>
+          <a class="btn btn--green btn--block" data-ned data-pack href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=10000&amp;NormalDefault=1">לתרומה במסלול הזה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pack pack--free reveal">
+        <div class="pack__body">
+          <img class="pack__orn" src="assets/orn17.png" alt="" aria-hidden="true">
+          <span class="pack__free-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+          <h3 class="pack__nm"><span data-edit="pf.k" data-label="סכום חופשי, מילה ראשונה">כל סכום</span> <em data-edit="pf.n" data-label="סכום חופשי, שם">נכנס לבית</em></h3>
+          <p class="pack__tx" data-edit="pf.tx" data-label="סכום חופשי, תיאור" data-type="long">רוצה לתרום סכום אחר? בוחרים אותו בדף התרומה, וגם הוא מזכה ב־35% זיכוי לפי סעיף 46</p>
+          <a class="btn btn--ghost-dark btn--block" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">לתרומה בסכום חופשי<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- מחשבון -->
+<section class="calc" id="calc" data-section="מחשבון הזיכוי">
+  <div class="wrap">
+    <div class="calc__card reveal">
+      <div class="calc__head">
+        <span class="eyebrow" data-edit="calc.eyebrow" data-label="מחשבון, תווית">תרומה בסכום שתבחר</span>
+        <h2 class="title title--md"><span data-edit="calc.title1" data-label="מחשבון, כותרת">כמה זה עולה לך</span> <em data-edit="calc.title2" data-label="מחשבון, כותרת מודגשת">בפועל?</em></h2>
+      </div>
+
+      <div class="calc__mode" role="radiogroup" aria-label="סוג התרומה">
+        <button type="button" class="mode is-on" role="radio" aria-checked="true" data-mode="once">תרומה חד פעמית</button>
+        <button type="button" class="mode" role="radio" aria-checked="false" data-mode="monthly">תרומה חודשית <small>בהוראת קבע</small></button>
+      </div>
+
+      <div class="calc__pick" role="group" aria-label="בחירת סכום">
+        <button type="button" class="pill" data-once="360" data-monthly="100">360 ₪</button>
+        <button type="button" class="pill is-on" data-once="1000" data-monthly="180">1,000 ₪</button>
+        <button type="button" class="pill" data-once="1800" data-monthly="360">1,800 ₪</button>
+        <button type="button" class="pill" data-once="3600" data-monthly="540">3,600 ₪</button>
+        <label class="calc__other">
+          <span>סכום אחר</span>
+          <input id="calc-input" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-label="סכום התרומה בשקלים">
+          <i>₪</i>
+        </label>
+      </div>
+
+      <div class="calc__out" aria-live="polite">
+        <div><span class="calc__v num" id="out-give">1,000 ₪</span><span>אתה תורם<b class="per"> בכל חודש</b></span></div>
+        <div><span class="calc__v num" id="out-fam">1,000 ₪</span><span>מגיע למשפחות</span></div>
+        <div class="is-gold"><span class="calc__v num" id="out-back">350 ₪</span><span>חוזר אליך בזיכוי</span></div>
+        <div class="is-dark"><span class="calc__v num" id="out-net">650 ₪</span><span>העלות שלך בפועל</span></div>
+      </div>
+
+      <a class="btn btn--green btn--lg btn--block" id="calc-btn" data-ned data-amount="1000" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;Amount=1000&amp;NormalDefault=1">
+        <span>לתרומה של <b class="num" id="calc-btn-sum">1,000 ₪</b><b class="per"> בחודש</b></span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </a>
+      <div class="altpay">
+        <a class="btn btn--alt" data-ned data-method="bit" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;OnlyBit=1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg><span>תרומה בביט</span></a>
+        <a class="btn btn--alt" data-ned data-method="masav" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;onlymasav=1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8m4.7-8v8m4.6-8v8M19 10v8M3 20h18"/></svg><span>הוראת קבע מחשבון הבנק</span></a>
+      </div>
+      <p class="calc__note" id="calc-note" hidden>בהוראת קבע, כל חיוב חודשי מזכה ב־35% זיכוי בשנת המס שבה הוא יורד.</p>
+      <ul class="paymethods" aria-label="אפשרויות התשלום">
+        <li class="paymethods__t">אפשר לשלם:</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>באשראי</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>בתשלומים</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>בביט</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>בהוראת קבע</li>
+      </ul>
+      <p class="secure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="calc.secure" data-label="מחשבון, שורת אבטחה">טופס התשלום המאובטח של נדרים פלוס נפתח כאן בדף. לא עוברים לשום אתר אחר.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- מספרים -->
+<section class="nums" data-section="מספרים">
+  <svg class="wave wave--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 80 720 0 1080 50 S 1440 60 1440 60 V0 H0Z" fill="currentColor"/></svg>
+  <div class="wrap">
+    <img class="nums__orn" src="assets/orn13.png" alt="" aria-hidden="true">
+    <h2 class="title title--lg title--light reveal"><span data-edit="nums.title1" data-label="מספרים, כותרת">השנה מתחלפת,</span> <em data-edit="nums.title2" data-label="מספרים, כותרת מודגשת">המשפחות נשארות.</em></h2>
+    <div class="nums__grid">
+      <div class="reveal"><b class="num" data-edit="nums.n1" data-label="מספר 1">700</b><span data-edit="nums.t1" data-label="מספר 1, תיאור">משפחות</span></div>
+      <div class="reveal"><b class="num" data-edit="nums.n2" data-label="מספר 2">4,637</b><span data-edit="nums.t2" data-label="מספר 2, תיאור">ילדים</span></div>
+      <div class="reveal"><b class="num" data-edit="nums.n3" data-label="מספר 3">186</b><span data-edit="nums.t3" data-label="מספר 3, תיאור">מוצרים בכל סל</span></div>
+      <div class="reveal"><b class="num" data-edit="nums.n4" data-label="מספר 4">33</b><span data-edit="nums.t4" data-label="מספר 4, תיאור">מתנדבים</span></div>
+    </div>
+    <p class="nums__rav reveal" data-edit="nums.rav" data-label="שורת הרב" data-type="long">הפעילות כולה מתנהלת בפיקוחו ובהכוונתו של מרן הגאון הגדול רבי שמואל אליעזר שטרן שליט"א, נשיא הארגון ומגדולי פוסקי הדור</p>
+  </div>
+</section>
+
+<!-- רצועת תמונה -->
+<section class="strip" data-section="רצועת תמונה">
+  <img class="strip__img" src="assets/strip.jpg" alt="חלוקת קמחא דפסחא של חיים בכבוד" data-edit-img="strip.image" loading="lazy">
+  <div class="strip__cap reveal">
+    <span data-edit="strip.t1" data-label="רצועה, שורה 1">אתה לא רק תורם.</span>
+    <em data-edit="strip.t2" data-label="רצועה, שורה 2 (מודגשת)">אתה מחזיר למשפחה את הכבוד.</em>
+  </div>
+</section>
+
+
+<!-- סרטונים מהחלוקות -->
+<section class="videos" id="videos" data-section="סרטונים">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-edit="vid.eyebrow" data-label="סרטונים, תווית">מהשטח</span>
+      <h2 class="title title--lg"><span data-edit="vid.title1" data-label="סרטונים, כותרת">ככה נראית</span> <em data-edit="vid.title2" data-label="סרטונים, כותרת מודגשת">תרומה שהגיעה.</em></h2>
+      <p class="sec-head__p" data-edit="vid.lead" data-label="סרטונים, משפט">סרטונים מהחלוקות של חיים בכבוד</p>
+    </div>
+    <div class="vids">
+      <figure class="vid vid--main reveal">
+        <div class="vid__box"><video preload="none" playsinline poster="assets/video/pesach.jpg" data-src="assets/video/pesach.mp4"></video>
+          <button type="button" class="vid__play" aria-label="הפעלת הסרטון: חלוקת קמחא דפסחא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <p class="vid__blocked" hidden>הסרטון לא נטען. אם יש לך סינון, ייתכן שהוא עוד ממתין לאישור.</p></div>
+        <figcaption data-edit="vid.c1" data-label="סרטון 1, כיתוב">חלוקת קמחא דפסחא</figcaption>
+      </figure>
+      <figure class="vid vid--tall reveal">
+        <div class="vid__box"><video preload="none" playsinline poster="assets/video/prep.jpg" data-src="assets/video/prep.mp4"></video>
+          <button type="button" class="vid__play" aria-label="הפעלת הסרטון: ההכנות לחלוקת הפסח"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <p class="vid__blocked" hidden>הסרטון לא נטען. אם יש לך סינון, ייתכן שהוא עוד ממתין לאישור.</p></div>
+        <figcaption data-edit="vid.c2" data-label="סרטון 2, כיתוב">ההכנות לחלוקת הפסח</figcaption>
+      </figure>
+      <figure class="vid vid--tall reveal">
+        <div class="vid__box"><video preload="none" playsinline poster="assets/video/night.jpg" data-src="assets/video/night.mp4"></video>
+          <button type="button" class="vid__play" aria-label="הפעלת הסרטון: ערב החלוקה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <p class="vid__blocked" hidden>הסרטון לא נטען. אם יש לך סינון, ייתכן שהוא עוד ממתין לאישור.</p></div>
+        <figcaption data-edit="vid.c3" data-label="סרטון 3, כיתוב">ערב החלוקה</figcaption>
+      </figure>
+      <figure class="vid vid--wide reveal">
+        <div class="vid__box"><video preload="none" playsinline poster="assets/video/shavuot.jpg" data-src="assets/video/shavuot.mp4"></video>
+          <button type="button" class="vid__play" aria-label="הפעלת הסרטון: חלוקת מוצרי חלב לשבועות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <p class="vid__blocked" hidden>הסרטון לא נטען. אם יש לך סינון, ייתכן שהוא עוד ממתין לאישור.</p></div>
+        <figcaption data-edit="vid.c4" data-label="סרטון 4, כיתוב">חלוקת מוצרי חלב לשבועות</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- איך תורמים -->
+<section class="how" id="how" data-section="איך תורמים">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-edit="how.eyebrow" data-label="איך תורמים, תווית">איך תורמים</span>
+      <h2 class="title title--lg"><span data-edit="how.title1" data-label="איך תורמים, כותרת">שלושה צעדים,</span> <em data-edit="how.title2" data-label="איך תורמים, כותרת מודגשת">ודקה אחת</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__n">01</span>
+        <h3 data-edit="how.s1h" data-label="צעד 1, כותרת">בוחרים מסלול או סכום</h3>
+        <p data-edit="how.s1p" data-label="צעד 1, הסבר" data-type="long">באחד המסלולים או במחשבון. הסכום שבחרת כבר ממולא בטופס.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">02</span>
+        <h3 data-edit="how.s2h" data-label="צעד 2, כותרת">משלמים כאן בדף</h3>
+        <p data-edit="how.s2p" data-label="צעד 2, הסבר" data-type="long">טופס התשלום המאובטח של נדרים פלוס נפתח בתוך הדף. ממלאים פרטים, בוחרים אמצעי תשלום, וזהו.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">03</span>
+        <h3 data-edit="how.s3h" data-label="צעד 3, כותרת">התרומה מגיעה למשפחות</h3>
+        <p data-edit="how.s3p" data-label="צעד 3, הסבר" data-type="long">תרומה שמתקבלת עד כ"א טבת נכללת בשנת המס הנוכחית, ומזכה ב־35% זיכוי לפי סעיף 46.</p>
+      </li>
+    </ol>
+
+    <div class="paynote reveal">
+      <span class="paynote__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <div>
+        <h3 data-edit="pay.h" data-label="הודעת תשלום, כותרת">הסליקה מתבצעת באמצעות נדרים פלוס</h3>
+        <p data-edit="pay.p" data-label="הודעת תשלום, טקסט" data-type="long">טופס התשלום נפתח כאן בדף, אבל הוא חלק ממערכת הסליקה המאובטחת של נדרים פלוס. פרטי האשראי עוברים ישירות אליה, והדף הזה לא רואה ולא שומר אותם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- שאלות -->
+<section class="faq" id="faq" data-section="שאלות נפוצות">
+  <div class="wrap wrap--narrow">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-edit="faq.eyebrow" data-label="שאלות, תווית">שאלות נפוצות</span>
+      <h2 class="title title--lg"><span data-edit="faq.title1" data-label="שאלות, כותרת">מה כדאי</span> <em data-edit="faq.title2" data-label="שאלות, כותרת מודגשת">לדעת</em></h2>
+    </div>
+    <div class="faq__list">
+      <details class="qa reveal" open>
+        <summary data-edit="faq.q1" data-label="שאלה 1">איך עובד הזיכוי לפי סעיף 46?</summary>
+        <p data-edit="faq.a1" data-label="תשובה 1" data-type="long">תרומה לעמותה שיש לה אישור לפי סעיף 46 מקנה לנישום יחיד זיכוי של 35% מסכום התרומה ממס ההכנסה, בכפוף לתנאי החוק ולתקרה השנתית. המשפחות מקבלות את מלוא הסכום.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q2" data-label="שאלה 2">עד מתי צריך לתרום?</summary>
+        <p data-edit="faq.a2" data-label="תשובה 2" data-type="long">כדי שהתרומה תיכלל בשנת המס הנוכחית, היא צריכה להתקבל עד כ"א טבת תשפ"ז, סוף שנת המס.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q3" data-label="שאלה 3">איפה משלמים?</summary>
+        <p data-edit="faq.a3" data-label="תשובה 3" data-type="long">כאן בדף. כל כפתור תרומה פותח בתוך הדף את טופס הסליקה המאובטח של נדרים פלוס, ושם מזינים את פרטי התשלום.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q6" data-label="שאלה 6">מקבלים קבלה?</summary>
+        <p data-edit="faq.a6" data-label="תשובה 6" data-type="long">כן. בטופס התשלום ממלאים שם, תעודת זהות ומייל. קבלה לסעיף 46 תגיע למייל שמילאת בימים הקרובים אחרי התרומה, והתרומה מתעדכנת אוטומטית במערכות.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q7" data-label="שאלה 7">אפשר לתרום בתשלומים או בהוראת קבע?</summary>
+        <p data-edit="faq.a7" data-label="תשובה 7" data-type="long">כן. בטופס התשלום בוחרים חיוב בודד או חלוקה לתשלומים, הוראת קבע באשראי או בבנק, או תשלום בביט. במחשבון למעלה אפשר לבחור "תרומה חודשית", והסכום יחכה לך מוכן.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q4" data-label="שאלה 4">אפשר לתרום גם בטלפון?</summary>
+        <p data-edit="faq.a4" data-label="תשובה 4" data-type="long">כן. אפשר להתקשר למשרדי חיים בכבוד בטלפון 03-6148001.</p>
+      </details>
+      <details class="qa reveal">
+        <summary data-edit="faq.q5" data-label="שאלה 5">לאן הולכת התרומה?</summary>
+        <p data-edit="faq.a5" data-label="תשובה 5" data-type="long">לסלי שבת מברכים החודשיים, לחלוקות קמחא דפסחא והחגים, ולמיזם לב ללב, שמלווה אמהות שנשארו לבדן ואת ילדיהן.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- קריאה אחרונה -->
+<section class="final" data-section="קריאה אחרונה">
+  <div class="final__bg" aria-hidden="true">35%</div>
+  <div class="wrap final__in reveal">
+    <img class="final__orn" src="assets/orn17.png" alt="" aria-hidden="true">
+    <h2 class="title title--xl"><span data-edit="final.title1" data-label="קריאה אחרונה, כותרת">הזכות נסגרת</span> <em data-edit="final.title2" data-label="קריאה אחרונה, כותרת מודגשת">בכ"א טבת</em></h2>
+    <p class="final__p" data-edit="final.p" data-label="קריאה אחרונה, טקסט">דקה אחת כאן בדף, וחודש שלם של כבוד בבית של משפחה</p>
+    <div class="ticker" id="ticker" hidden aria-label="הזמן שנשאר לסוף שנת המס">
+      <div><b class="num" data-t="d">00</b><span>ימים</span></div>
+      <div><b class="num" data-t="h">00</b><span>שעות</span></div>
+      <div><b class="num" data-t="m">00</b><span>דקות</span></div>
+      <div><b class="num" data-t="s">00</b><span>שניות</span></div>
+    </div>
+    <a class="btn btn--green btn--xl" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">
+      <span data-edit="final.cta" data-label="קריאה אחרונה, כפתור">לתרומה מאובטחת</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+    </a>
+    <div class="altpay altpay--final">
+        <a class="btn btn--alt" data-ned data-method="bit" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;OnlyBit=1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg><span>תרומה בביט</span></a>
+        <a class="btn btn--alt" data-ned data-method="masav" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218&amp;onlymasav=1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8m4.7-8v8m4.6-8v8M19 10v8M3 20h18"/></svg><span>הוראת קבע מחשבון הבנק</span></a>
+      </div>
+    <button type="button" class="calrem" id="calrem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>תזכיר לי ביומן לפני כ"א טבת</span></button>
+    <p class="final__tel">או בטלפון <a class="num" data-edit-tel href="tel:+97236148001"><span data-edit="contact.phone" data-label="טלפון">03-6148001</span></a></p>
+    <button type="button" class="share" id="share-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-edit="final.share" data-label="כפתור שיתוף">שתף את הזכות עם חברים</span></button>
+    <p class="share__ok" id="share-ok" role="status" hidden>הקישור הועתק. אפשר להדביק ולשלוח</p>
+  </div>
+</section>
+
+</main>
+
+<!-- תחתית -->
+<footer class="foot" data-section="כותרת תחתונה">
+  <svg class="wave wave--foot" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 0 720 80 1080 30 S 1440 20 1440 20 V80 H0Z" fill="currentColor"/></svg>
+  <div class="wrap foot__in">
+    <img class="foot__logo" src="assets/logo.png" alt="חיים בכבוד" data-edit-img="brand.logo">
+    <ul class="foot__c">
+      <li data-edit="foot.address" data-label="כתובת">ז'בוטינסקי 9, בני ברק</li>
+      <li><a data-edit-tel href="tel:+97236148001" class="num"><span data-edit="contact.phone">03-6148001</span></a></li>
+      <li class="num" data-edit="foot.email" data-label="מייל">info@chimb.org</li>
+    </ul>
+    <p class="foot__r"><span data-edit="foot.org" data-label="שורת העמותה">"חיים בכבוד" פועלת במסגרת עמותת הקופה, מורשת אבותינו (ע"ר) 580550523</span></p>
+    <p class="foot__r foot__pay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הסליקה בדף זה מתבצעת באמצעות נדרים פלוס</p>
+    <p class="foot__legal"><button type="button" data-dlg="dlg-a11y">הצהרת נגישות</button><span aria-hidden="true">·</span><button type="button" data-dlg="dlg-priv">פרטיות</button></p>
+    <a class="foot__admin" href="admin/">כניסת מנהל</a>
+  </div>
+</footer>
+
+
+<dialog class="dlg" id="dlg-a11y" aria-labelledby="dlg-a11y-h">
+  <button type="button" class="dlg__x" data-close-dlg aria-label="סגירה"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="dlg-a11y-h">הצהרת נגישות</h2>
+  <div>
+  <p>חיים בכבוד רואה חשיבות בכך שהדף הזה יהיה נוח לשימוש לכל הציבור, כולל אנשים עם מוגבלות.</p>
+  <p><b>מה עשינו:</b> הדף נבנה לפי הנחיות הנגישות WCAG 2.0 ברמה AA, שעליהן מבוסס התקן הישראלי 5568. אפשר לנווט בו במקלדת, לכל שדה יש תווית, לתמונות יש טקסט חלופי, הצבעים נבדקו לניגודיות, והדף מותאם לטלפון. הדף נבדק בכלי בדיקה אוטומטי.</p>
+  <p><b>מה עוד לא נגיש במלואו:</b> טופס התשלום שייך לנדרים פלוס, והנגישות שלו באחריותם. לסרטונים אין כתוביות.</p>
+  <p><b>נתקלת בבעיה?</b> נשמח לעזור ולתקן: בטלפון <span class="num nw">03-6148001</span> או במייל <span class="nw">info@chimb.org</span>. אפשר גם לתרום בטלפון.</p>
+  <p class="dlg__d">עודכן: ז' טבת תשפ"ז</p>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-priv" aria-labelledby="dlg-priv-h">
+  <button type="button" class="dlg__x" data-close-dlg aria-label="סגירה"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="dlg-priv-h">פרטיות</h2>
+  <div>
+  <p><b>בדף הזה לא נאסף מידע אישי.</b> אין בו טופס פרטים, ואין בו כלי מעקב או פרסום.</p>
+  <p><b>התשלום:</b> טופס התרומה הוא של נדרים פלוס, והוא נפתח בתוך הדף. הפרטים שממלאים בו, כמו שם, תעודת זהות, מייל ואמצעי תשלום, עוברים ישירות לנדרים פלוס, לצורך הסליקה והפקת הקבלה. הם לא נשמרים בדף הזה.</p>
+  <p><b>קורא התלוש:</b> הקובץ נקרא בתוך הדפדפן, במכשיר שלך. הוא לא נשלח לשום שרת ולא נשמר אצל אף אחד. הנתונים נמחקים כשסוגרים את הדף או לוחצים "נקה הכל".</p>
+  <p><b>המחשבונים:</b> המספרים שמקלידים נשארים רק בדף, ולא נשמרים.</p>
+  <p>לשאלות: <span class="num nw">03-6148001</span>, <span class="nw">info@chimb.org</span></p>
+  </div>
+</dialog>
+
+<!-- פס תרומה קבוע בטלפון -->
+<div class="dock" aria-hidden="false">
+  <a class="btn btn--gold btn--block" data-ned href="https://www.matara.pro/nedarimplus/online/?mosad=7000218">
+    <span>לתרומה מאובטחת</span>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+  </a>
+</div>
+
+<!-- טופס התשלום: נפתח בתוך הדף -->
+<div class="pay" id="pay" hidden>
+  <div class="pay__backdrop" data-close></div>
+  <div class="pay__panel" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <header class="pay__head">
+      <img class="pay__logo" src="assets/logo.png" alt="">
+      <div class="pay__info">
+        <h2 id="pay-title">תרומה לחיים בכבוד</h2>
+        <p id="pay-sum"></p>
+      </div>
+      <button type="button" class="pay__x" data-close aria-label="סגירת טופס התשלום"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <p class="pay__secure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>סליקה מאובטחת באמצעות נדרים פלוס</p>
+    <div class="pay__frame">
+      <div class="pay__loading" id="pay-loading"><span class="spin" aria-hidden="true"></span>טוען את טופס התשלום המאובטח...</div>
+      <iframe id="pay-frame" title="טופס תרומה מאובטח של נדרים פלוס" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+<span hidden data-edit="brand.name" data-label="שם הארגון">חיים בכבוד</span>
+<span hidden data-edit="brand.tagline" data-label="שורת תיאור">מסלולי שותפות לסוף שנת המס</span>
+<meta data-edit-meta="seo.title" content="חיים בכבוד | תרומה לסוף שנת המס">
+</body>
+</html>

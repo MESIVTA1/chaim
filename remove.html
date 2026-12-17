@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסרה מרשימת התפוצה | חיים בכבוד</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.rm{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--ink)}
+.rm__card{background:var(--surface);border-radius:var(--r-lg);max-width:480px;width:100%;padding:36px 32px 30px;text-align:center;box-shadow:var(--shadow-pop)}
+.rm__logo{height:72px;margin:0 auto 14px}
+.rm h1{font-family:var(--font-head);font-weight:400;font-size:38px;color:var(--ink);line-height:1.05}
+.rm p{color:var(--muted);font-size:17px;margin-top:10px}
+.rm form{margin-top:20px;display:grid;gap:12px;text-align:right}
+.rm label b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.rm input{font:inherit;font-size:18px;width:100%;border:2px solid var(--line);border-radius:16px;padding:12px 16px;direction:ltr;text-align:left;background:#fff;color:var(--ink)}
+.rm input:focus{outline:0;border-color:var(--accent)}
+.rm__msg{font-weight:700;font-size:16px;margin-top:4px;min-height:24px}
+.rm__msg.is-bad{color:#a33a24}
+.rm__done[hidden],.rm form[hidden]{display:none}
+.rm__done b{display:block;font-family:var(--font-head);font-weight:400;font-size:30px;color:var(--ink);margin-top:18px}
+.rm__back{display:inline-block;margin-top:18px;color:var(--gold-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rm input.rm__hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;border:0;padding:0}
+</style>
+</head>
+<body>
+<main class="rm">
+  <div class="rm__card">
+    <img class="rm__logo" src="assets/logo.png" alt="חיים בכבוד">
+    <h1>הסרה מרשימת התפוצה</h1>
+    <p>הקלד את כתובת המייל שאליה קיבלת את ההודעה, ולא נשלח אליה יותר מיילים.</p>
+    <form id="rm-form" novalidate>
+      <label><b>כתובת המייל</b><input id="rm-email" type="email" inputmode="email" autocomplete="email" required placeholder="name@example.com"></label>
+      <input class="rm__hp" id="rm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--green btn--block" type="submit">הסר אותי מהרשימה</button>
+      <p class="rm__msg" id="rm-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rm__done" id="rm-done" hidden>
+      <b>הוסרת מהרשימה.</b>
+      <p>הבקשה התקבלה, ולא נשלח יותר מיילים לכתובת הזו. תודה, ושנה טובה.</p>
+    </div>
+    <a class="rm__back" href="./">לדף של חיים בכבוד</a>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  const CFG = window.SITE_CONFIG || {};
+  const f = document.getElementById('rm-form'), em = document.getElementById('rm-email'), msg = document.getElementById('rm-msg');
+  const q = new URLSearchParams(location.search).get('e');
+  if (q) em.value = q;
+  const bad = t => { msg.textContent = t; msg.classList.add('is-bad'); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (document.getElementById('rm-hp').value) return;
+    const email = em.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('נראה שכתובת המייל לא תקינה. כדאי לבדוק ולנסות שוב.');
+    msg.classList.remove('is-bad'); msg.textContent = 'שולח...';
+    try {
+      const r = await fetch(CFG.supabaseUrl + '/rest/v1/chaim_unsubscribes', {
+        method: 'POST',
+        headers: { apikey: CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ email })
+      });
+      if (!r.ok) throw new Error(r.status);
+      f.hidden = true; document.getElementById('rm-done').hidden = false;
+    } catch {
+      bad('משהו לא עבד. אפשר לנסות שוב, או לבקש הסרה בטלפון 03-6148001.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
