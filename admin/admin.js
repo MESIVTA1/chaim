@@ -196,6 +196,7 @@
   const TABS = [
     { id: 'texts', label: 'טקסטים' },
     { id: 'videos', label: 'סרטונים' },
+    { id: 'sends', label: 'שליחות למייל' },
     { id: 'removals', label: 'הסרות מהתפוצה' },
     { id: 'images', label: 'לוגו ותמונות' },
     { id: 'settings', label: 'פרטי קשר וצבעים' }
@@ -250,7 +251,7 @@
     tab = id;
     root.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('adm-tab--on', b.dataset.tab === id));
     const main = root.querySelector('.adm-main');
-    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings, removals: viewRemovals, videos: viewVideos })[id](main);
+    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings, removals: viewRemovals, videos: viewVideos, sends: viewSends })[id](main);
   }
 
   function markDirty(key, value) {
@@ -278,6 +279,50 @@
 
 
   // ---------- הסרות מרשימת התפוצה ----------
+  // ---------- מונה: כמה אנשים שלחו לעצמם את החישוב ----------
+  async function viewSends(main) {
+    main.innerHTML = '<p class="adm-empty">טוען את המונה...</p>';
+    let rows = [];
+    try {
+      if (!S.LIVE) throw new Error('demo');
+      const { data, error } = await sb.from('chaim_mail_sends').select('created_at,email_hash,couple,room,back').order('created_at', { ascending: false }).limit(5000);
+      if (error) throw error;
+      rows = data;
+    } catch { main.innerHTML = '<p class="adm-empty">לא הצלחנו לטעון את המונה. בדקו את החיבור לאינטרנט ונסו שוב.</p>'; return; }
+    const dayKey = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+    const today = dayKey(Date.now());
+    const weekAgo = Date.now() - 7 * 864e5;
+    const people = new Set(rows.map(r => r.email_hash)).size;
+    const todayN = rows.filter(r => dayKey(r.created_at) === today).length;
+    const weekN = rows.filter(r => new Date(r.created_at) > weekAgo).length;
+    const couples = rows.filter(r => r.couple).length;
+    const fmtN = n => Math.round(n).toLocaleString('en-US');
+    const potential = rows.reduce((a, r) => a + (r.room || 0), 0);
+    // 14 הימים האחרונים
+    const days = [];
+    for (let i = 13; i >= 0; i--) { const t = Date.now() - i * 864e5; days.push({ k: dayKey(t), label: new Date(t).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', timeZone: 'Asia/Jerusalem' }), n: 0 }); }
+    rows.forEach(r => { const d = days.find(x => x.k === dayKey(r.created_at)); if (d) d.n++; });
+    const max = Math.max(1, ...days.map(d => d.n));
+    root.querySelector('[data-count="sends"]').textContent = rows.length || '';
+    main.innerHTML = `
+      <div class="adm-head">
+        <div><h2>שליחות למייל</h2><p>כמה פעמים נשלח החישוב מהמחשבון המתקדם למייל. כתובות המייל עצמן לא נשמרות כאן, רק המספרים.</p></div>
+        <button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-reload>רענון</button>
+      </div>
+      <div class="adm-stats adm-stats--2x2">
+        <div class="adm-stat"><b>${fmtN(rows.length)}</b><span>שליחות בסך הכל</span></div>
+        <div class="adm-stat"><b>${fmtN(people)}</b><span>אנשים שונים</span></div>
+        <div class="adm-stat"><b>${fmtN(todayN)}</b><span>היום</span></div>
+        <div class="adm-stat"><b>${fmtN(weekN)}</b><span>ב־7 הימים האחרונים</span></div>
+      </div>
+      <div class="adm-card adm-sends">
+        <h3>14 הימים האחרונים</h3>
+        <div class="adm-bars">${days.map(d => `<div class="adm-bar" title="${d.label}: ${d.n}"><i style="height:${Math.round(d.n / max * 100)}%"></i><b>${d.n || ''}</b><span>${d.label}</span></div>`).join('')}</div>
+        <p class="adm-note">${rows.length ? `${fmtN(couples)} מהשליחות היו של בני זוג. סך כל התרומות שהמחשבון הציע לשולחים: ${fmtN(potential)} ₪.` : 'עוד אין שליחות. ברגע שמישהו ישלח לעצמו את החישוב, הוא יופיע כאן.'}</p>
+      </div>`;
+    main.onclick = e => { if (e.target.closest('[data-reload]')) viewSends(main); };
+  }
+
   async function viewRemovals(main) {
     main.innerHTML = '<p class="adm-empty">טוען את רשימת ההסרות...</p>';
     let rows = [];

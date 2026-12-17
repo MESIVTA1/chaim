@@ -166,3 +166,13 @@
 .adm-vrow__btns{display:flex;gap:6px;align-items:center}
 @media (max-width:640px){.adm-vrow{grid-template-columns:72px 1fr}.adm-vrow img,.adm-vrow__ph{width:72px;height:44px}.adm-vrow .adm-pill,.adm-vrow__btns{grid-column:1/-1}}
 .adm-vrow input{width:100%;padding:9px 12px;border:2px solid var(--a-line);border-radius:12px;font:inherit;background:#fff}
+/* מונה שליחות למייל */
+.adm-stats--2x2 { grid-template-columns: repeat(2, 1fr); }
+.adm-sends h3 { font-size: 15px; margin: 0 0 10px; }
+.adm-bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 130px; direction: ltr; }
+.adm-bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.adm-bar i { display: block; width: 100%; min-height: 2px; border-radius: 6px 6px 2px 2px; background: #D2AB68; }
+.adm-bar b { position: absolute; top: -2px; font-size: 11px; font-weight: 800; }
+.adm-bar span { font-size: 9.5px; color: var(--a-muted); margin-top: 4px; white-space: nowrap; transform: rotate(-45deg); transform-origin: center; height: 18px; }
+.adm-bars { padding-bottom: 14px; }
+.adm-note { font-size: 13px; color: var(--a-muted); margin-top: 12px; line-height: 1.6; }
