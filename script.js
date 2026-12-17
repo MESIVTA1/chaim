@@ -437,6 +437,9 @@
     setupWiz();
     setupBack();
     setupCalendar();
+    // קישור מהמייל: ?a=סכום פותח ישר את טופס התרומה בסכום שחושב
+    const qa = Math.round(toNum(new URLSearchParams(location.search).get('a')));
+    if (qa >= 100 && qa <= 5e7) setTimeout(() => openPay({ amount: qa }), 700);
     setupVideos();
     document.querySelectorAll('[data-dlg]').forEach(b => b.addEventListener('click', () => $(b.dataset.dlg).showModal()));
     document.querySelectorAll('.dlg').forEach(d => { d.querySelector('[data-close-dlg]').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); });

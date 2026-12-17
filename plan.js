@@ -18,6 +18,7 @@
   const fmt = n => Math.round(n).toLocaleString('en-US') + ' ₪';
 
   let couple = false;
+  let last = null; // הנתונים האחרונים, לשליחה במייל
 
   function taxOn(income) {
     let tax = 0, prev = 0;
@@ -81,7 +82,8 @@
     const A = person('a'), B = couple ? person('b') : null;
     const prev = toNum($('plan-prev').value);
     const out = $('plan-out');
-    if (!A.income && !(B && B.income)) { out.innerHTML = '<p class="plan__empty">הקלידו את הברוטו החודשי או את ההכנסה מהעסק, והחישוב יופיע כאן.</p>'; return; }
+    const sendBox = $('plan-send');
+    if (!A.income && !(B && B.income)) { last = null; if (sendBox) sendBox.hidden = true; out.innerHTML = '<p class="plan__empty">הקלידו את הברוטו החודשי או את ההכנסה מהעסק, והחישוב יופיע כאן.</p>'; return; }
     const people = B ? [['בעל', A], ['אישה', B]] : [['אתה', A]];
     const nameA = B ? root.querySelector('[data-name="a"]').textContent : '';
     const totalMaxDon = people.reduce((s, [, x]) => s + x.maxDon, 0);
@@ -121,7 +123,13 @@
     if (totalBack && prev + room < MIN_YEAR) advice += ` הזיכוי ניתן רק כשסך התרומות בשנה עולה על ${MIN_YEAR} ₪.`;
 
     let suggest = Math.round(Math.max(0, prev > 0 ? room : totalMaxDon) / 10) * 10;
+    last = {
+      couple: !!B, prev, room: Math.round(prev > 0 ? room : totalMaxDon), back: Math.round(prev > 0 ? roomBack : totalBack),
+      people: people.map(([, x]) => ({ income: x.income, sal: x.sal, biz: x.biz, points: x.points, tax: x.tax, back: x.maxBack, maxDon: x.maxDon }))
+    };
+    if (sendBox) sendBox.hidden = false;
     if (suggest < 100) suggest = 540; // אין זיכוי לנצל: מציעים את מסלול שבת מברכים
+    last.amount = suggest;
     out.innerHTML = `
       <div class="plan__big">
         <div><span>אפשר לתרום השנה עם זיכוי מלא עד</span><b class="num">${fmt(prev > 0 ? room : totalMaxDon)}</b></div>
@@ -198,6 +206,31 @@
       render();
     }
   });
+  // שליחת החישוב למייל: דרך הפונקציה chaim-mail ב-Supabase, שמעבירה לחשבון info@chimb.org
+  const sendForm = $('plan-send');
+  if (sendForm) sendForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('plan-email'), msg = $('plan-sendmsg'), btn = $('plan-sendbtn');
+    const to = email.value.trim();
+    const say = (t, ok) => { msg.textContent = t; msg.classList.toggle('is-ok', !!ok); msg.classList.toggle('is-err', !ok); };
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(to)) { say('נראה שכתובת המייל לא שלמה. כדאי לבדוק אותה.'); email.focus(); return; }
+    if (!last) { say('קודם ממלאים את הנתונים במחשבון.'); return; }
+    const cfg = window.SITE_CONFIG || {};
+    btn.disabled = true; say('שולחים...', true);
+    try {
+      const r = await fetch(`${cfg.supabaseUrl}/functions/v1/chaim-mail`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey },
+        body: JSON.stringify({ to, ...last })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok) { say('נשלח! החישוב בדרך אליך. אם הוא לא מגיע תוך כמה דקות, כדאי להציץ גם בתיקיית הספאם או בקידומי מכירות.', true); email.value = ''; }
+      else if (j.err === 'email') say('נראה שכתובת המייל לא תקינה. כדאי לבדוק אותה.');
+      else if (j.err === 'limit') say('כבר שלחנו לכתובת הזו כמה פעמים בשעות האחרונות. אפשר לנסות שוב מאוחר יותר.');
+      else say('לא הצלחנו לשלוח כרגע. אפשר לנסות שוב בעוד כמה דקות, או להתקשר 03-6148001.');
+    } catch { say('לא הצלחנו לשלוח כרגע. אפשר לנסות שוב בעוד כמה דקות, או להתקשר 03-6148001.'); }
+    btn.disabled = false;
+  });
+
   // מילוי מהתלוש: ברוטו חודשי לכל החודשים
   window.ChaimPlan = {
     fillMonthly(gross) {

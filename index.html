@@ -236,6 +236,19 @@
       </details>
       <label class="plan__prev"><span>כמה כבר תרמתם השנה <small>(לכל המוסדות עם סעיף 46)</small></span><span class="field__in"><input id="plan-prev" type="text" inputmode="numeric" placeholder="0"><i>₪</i></span></label>
       <div class="plan__out" id="plan-out" aria-live="polite"></div>
+      <form class="plan__send" id="plan-send" hidden novalidate>
+        <div class="plan__sendh">
+          <span class="plan__sendic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <div><b>לשלוח לך את החישוב למייל?</b><span>כדי לחזור אליו, או להראות לבן/בת הזוג או לרואה החשבון</span></div>
+        </div>
+        <div class="plan__sendrow">
+          <label class="sr-only" for="plan-email">כתובת המייל שלך</label>
+          <input id="plan-email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+          <button class="btn btn--ink" type="submit" id="plan-sendbtn"><span>שלחו לי</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        </div>
+        <p class="plan__sendmsg" id="plan-sendmsg" role="status"></p>
+        <p class="plan__sendfine">המייל יוצא מהכתובת <bdi dir="ltr">info@chimb.org</bdi> של חיים בכבוד. הכתובת שלך משמשת רק לשליחת החישוב, ולא נוסיף אותך לרשימת תפוצה.</p>
+      </form>
       <p class="plan__fine">הערכה לפי מדרגות המס ושווי נקודת הזיכוי לשנת 2026, מתוך הברוטו בלי הפרשות לפנסיה וזיכויים מיוחדים. בפועל המס יכול להיות מעט נמוך יותר. זה לא ייעוץ מס.</p>
     </div>
 
@@ -701,10 +714,12 @@
   <button type="button" class="dlg__x" data-close-dlg aria-label="סגירה"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 id="dlg-priv-h">פרטיות</h2>
   <div>
-  <p><b>בדף הזה לא נאסף מידע אישי.</b> אין בו טופס פרטים, ואין בו כלי מעקב או פרסום.</p>
+  <p><b>בדף הזה כמעט לא נאסף מידע אישי.</b> אין בו כלי מעקב או פרסום.</p>
   <p><b>התשלום:</b> טופס התרומה הוא של נדרים פלוס, והוא נפתח בתוך הדף. הפרטים שממלאים בו, כמו שם, תעודת זהות, מייל ואמצעי תשלום, עוברים ישירות לנדרים פלוס, לצורך הסליקה והפקת הקבלה. הם לא נשמרים בדף הזה.</p>
   <p><b>קורא התלוש:</b> הקובץ נקרא בתוך הדפדפן, במכשיר שלך. הוא לא נשלח לשום שרת ולא נשמר אצל אף אחד. הנתונים נמחקים כשסוגרים את הדף או לוחצים "נקה הכל".</p>
   <p><b>המחשבונים:</b> המספרים שמקלידים נשארים רק בדף, ולא נשמרים.</p>
+  <p><b>שליחת החישוב למייל:</b> מי שמבקש לשלוח לעצמו את החישוב, הכתובת והמספרים נשלחים פעם אחת לשליחת המייל, שיוצא מ־info@chimb.org. עותק של המייל נשמר בתיבת הדואר היוצא של הארגון, כמו כל מייל שנשלח. לא נוסיף את הכתובת לרשימת תפוצה.</p>
+  <p><b>הסרה מרשימת התפוצה:</b> מי שמבקש הסרה, הכתובת שלו נשמרת ברשימת ההסרות, כדי שלא יקבל מאיתנו מיילים.</p>
   <p>לשאלות: <span class="num nw">03-6148001</span>, <span class="nw">info@chimb.org</span></p>
   </div>
 </dialog>
