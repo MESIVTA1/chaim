@@ -779,3 +779,17 @@ p{text-wrap:pretty}
 .biz__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
 .biz__fine{font-size:13px;color:var(--muted);max-width:560px}
 @media (max-width:760px){.biz{padding:24px 14px}.biz__list{grid-template-columns:1fr}.biz__foot{flex-direction:column;align-items:stretch;text-align:center}}
+/* מקור הכנסה, ברוטו חודשי ועסק */
+.plan__src{display:inline-flex;background:var(--soft);border:1px solid var(--soft-line);border-radius:999px;padding:3px;gap:2px;margin:2px 0 12px}
+.plan__mono{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--muted)}
+.plan__mono small{font-weight:600;font-size:12.5px}
+.plan .plan__mono .field__in{border:1px solid var(--soft-line);background:var(--soft);border-radius:14px;min-height:50px;max-width:320px}
+.plan .plan__mono .field__in:focus-within{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.plan .plan__mono .field__in input{background:transparent}
+.plan__mono.is-off{opacity:.45}
+.plan__more{font:inherit;display:inline-flex;align-items:center;gap:4px;margin-top:10px;background:none;border:0;padding:0;color:var(--gold-text);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.plan__more small{font-weight:600;color:var(--muted);text-decoration:none}
+.plan__detail{margin-top:12px}
+.plan__bizin{margin-top:14px}
+.plan__sal:not([hidden])+.plan__bizin:not([hidden]){padding-top:14px;border-top:1px dashed var(--soft-line)}
+.plan__note{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}

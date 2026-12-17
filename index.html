@@ -151,7 +151,7 @@
       <div class="plan__head">
         <span class="slip__new">מחשבון מתקדם</span>
         <h3 class="plan__h">כמה <em>הכי כדאי</em> לתרום השנה?</h3>
-        <p class="plan__p0">מקלידים את הברוטו מכל תלוש, ומגלים כמה מס אתם משלמים, עד כמה אפשר לתרום עם זיכוי מלא, ועל שם מי הכי משתלם לרשום את הקבלה.</p>
+        <p class="plan__p0">מקלידים את הברוטו או את ההכנסה מהעסק, ומגלים כמה מס אתם משלמים, עד כמה אפשר לתרום עם זיכוי מלא, ועל שם מי הכי משתלם לרשום את הקבלה.</p>
         <div class="plan__mode" role="radiogroup" aria-label="למי החישוב">
           <button type="button" class="opt is-on" data-mode-p="single" aria-checked="true">רק אני</button>
           <button type="button" class="opt" data-mode-p="couple" aria-checked="false">אני ובן/בת הזוג</button>
@@ -165,9 +165,22 @@
                 <button type="button" class="opt opt--sm" data-sex="a" data-v="f">אישה</button>
               </div>
             </div>
-            <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
-            <div class="plan__months" data-months="a"></div>
-            <button type="button" class="plan__fill" data-fill="a">אותו סכום בכל החודשים</button>
+            <div class="plan__src" role="group" aria-label="מקור ההכנסה">
+              <button type="button" class="opt opt--sm is-on" data-src="a" data-v="sal" aria-pressed="true">משכורת</button>
+              <button type="button" class="opt opt--sm" data-src="a" data-v="biz" aria-pressed="false">יש לי עסק</button>
+            </div>
+            <div class="plan__sal" data-salbox="a">
+              <label class="plan__mono"><span>ברוטו בתלוש, בחודש</span><span class="field__in"><input type="text" inputmode="numeric" data-mono="a" placeholder="0" aria-label="ברוטו חודשי"><i>₪</i></span></label>
+              <button type="button" class="plan__more" data-more="a" aria-expanded="false">לפרט לפי חודשים <small>(אם המשכורת משתנה)</small></button>
+              <div class="plan__detail" data-detail="a" hidden>
+                <div class="plan__months" data-months="a"></div>
+                <button type="button" class="plan__fill" data-fill="a">אותו סכום בכל החודשים</button>
+              </div>
+            </div>
+            <div class="plan__bizin" data-bizbox="a" hidden>
+              <label class="plan__mono"><span>הכנסה חייבת מהעסק השנה <small>(הרווח אחרי הוצאות מוכרות, בערך)</small></span><span class="field__in"><input type="text" inputmode="numeric" data-biz="a" placeholder="0" aria-label="הכנסה שנתית מהעסק"><i>₪</i></span></label>
+              <p class="plan__note">עוסק פטור או מורשה: המס מחושב לפי אותן מדרגות של מס הכנסה. בעל חברה בע"מ: החישוב כאן הוא למס האישי, והחברה עצמה מקבלת זיכוי של 23%.</p>
+            </div>
             <div class="plan__pts">
               <div class="plan__ptsum"><span>נקודות זיכוי בחישוב</span><b class="num" data-pts-show="a">2.25</b><small data-pts-src="a">לפי הפרטים שמילאתם</small></div>
               <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, שירות צבאי או לאומי, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="a" placeholder="0"></label>
@@ -181,9 +194,22 @@
                 <button type="button" class="opt opt--sm is-on" data-sex="b" data-v="f">אישה</button>
               </div>
             </div>
-            <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
-            <div class="plan__months" data-months="b"></div>
-            <button type="button" class="plan__fill" data-fill="b">אותו סכום בכל החודשים</button>
+            <div class="plan__src" role="group" aria-label="מקור ההכנסה">
+              <button type="button" class="opt opt--sm is-on" data-src="b" data-v="sal" aria-pressed="true">משכורת</button>
+              <button type="button" class="opt opt--sm" data-src="b" data-v="biz" aria-pressed="false">יש לי עסק</button>
+            </div>
+            <div class="plan__sal" data-salbox="b">
+              <label class="plan__mono"><span>ברוטו בתלוש, בחודש</span><span class="field__in"><input type="text" inputmode="numeric" data-mono="b" placeholder="0" aria-label="ברוטו חודשי"><i>₪</i></span></label>
+              <button type="button" class="plan__more" data-more="b" aria-expanded="false">לפרט לפי חודשים <small>(אם המשכורת משתנה)</small></button>
+              <div class="plan__detail" data-detail="b" hidden>
+                <div class="plan__months" data-months="b"></div>
+                <button type="button" class="plan__fill" data-fill="b">אותו סכום בכל החודשים</button>
+              </div>
+            </div>
+            <div class="plan__bizin" data-bizbox="b" hidden>
+              <label class="plan__mono"><span>הכנסה חייבת מהעסק השנה <small>(הרווח אחרי הוצאות מוכרות, בערך)</small></span><span class="field__in"><input type="text" inputmode="numeric" data-biz="b" placeholder="0" aria-label="הכנסה שנתית מהעסק"><i>₪</i></span></label>
+              <p class="plan__note">עוסק פטור או מורשה: המס מחושב לפי אותן מדרגות של מס הכנסה. בעל חברה בע"מ: החישוב כאן הוא למס האישי, והחברה עצמה מקבלת זיכוי של 23%.</p>
+            </div>
             <div class="plan__pts">
               <div class="plan__ptsum"><span>נקודות זיכוי בחישוב</span><b class="num" data-pts-show="b">2.25</b><small data-pts-src="b">לפי הפרטים שמילאתם</small></div>
               <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, שירות צבאי או לאומי, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="b" placeholder="0"></label>

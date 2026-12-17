@@ -50,15 +50,20 @@
     return pts;
   }
 
+  const pel = p => root.querySelector(`[data-person="${p}"]`);
   function person(p) {
+    const el = pel(p);
+    const useSal = el.dataset.sal !== '0', useBiz = el.dataset.biz === '1', detail = el.dataset.detail === '1';
     const months = [...root.querySelectorAll(`[data-m^="${p}"]`)].map(i => toNum(i.value));
-    const income = months.reduce((a, b) => a + b, 0);
-    const filled = months.filter(Boolean).length;
+    const sal = !useSal ? 0 : detail ? months.reduce((a, b) => a + b, 0) : toNum(root.querySelector(`[data-mono="${p}"]`).value) * 12;
+    const biz = useBiz ? toNum(root.querySelector(`[data-biz="${p}"]`).value) : 0;
+    const income = sal + biz;
+    const filled = useSal && detail ? months.filter(Boolean).length : 0;
     const points = personPoints(p);
     const tax = Math.max(0, taxOn(income) - points * POINT);
     const capDon = Math.min(CAP_SHEKEL, income * 0.3);
     const maxBack = Math.min(tax, capDon * CREDIT);
-    return { income, filled, points, tax, maxBack, maxDon: maxBack / CREDIT };
+    return { income, sal, biz, filled, points, tax, maxBack, maxDon: maxBack / CREDIT };
   }
 
   function showPoints() {
@@ -76,7 +81,7 @@
     const A = person('a'), B = couple ? person('b') : null;
     const prev = toNum($('plan-prev').value);
     const out = $('plan-out');
-    if (!A.income && !(B && B.income)) { out.innerHTML = '<p class="plan__empty">הקלידו את הברוטו מהתלושים, והחישוב יופיע כאן.</p>'; return; }
+    if (!A.income && !(B && B.income)) { out.innerHTML = '<p class="plan__empty">הקלידו את הברוטו החודשי או את ההכנסה מהעסק, והחישוב יופיע כאן.</p>'; return; }
     const people = B ? [['בעל', A], ['אישה', B]] : [['אתה', A]];
     const nameA = B ? root.querySelector('[data-name="a"]').textContent : '';
     const totalMaxDon = people.reduce((s, [, x]) => s + x.maxDon, 0);
@@ -89,7 +94,7 @@
       return `<div class="plan__card">
         <h4>${nm}</h4>
         <dl>
-          <div><dt>ברוטו בשנה${x.filled && x.filled < 12 ? ` <small>(${x.filled} חודשים)</small>` : ''}</dt><dd>${fmt(x.income)}</dd></div>
+          <div><dt>הכנסה בשנה${x.filled && x.filled < 12 ? ` <small>(${x.filled} חודשים)</small>` : ''}${x.sal && x.biz ? ` <small>(משכורת ${fmt(x.sal)} ועסק ${fmt(x.biz)})</small>` : x.biz ? ' <small>(מהעסק)</small>' : ''}</dt><dd>${fmt(x.income)}</dd></div>
           <div><dt>נקודות זיכוי</dt><dd>${x.points.toLocaleString('en-US')}</dd></div>
           <div><dt>מס הכנסה בשנה, בערך</dt><dd>${fmt(x.tax)}</dd></div>
           <div class="is-hi"><dt>עד כמה יכול לחזור מתרומות</dt><dd>${fmt(x.maxBack)}</dd></div>
@@ -109,6 +114,7 @@
     } else {
       advice = `<b>איך הכי משתלם:</b> כל תרומה עד ${fmt(A.maxDon)} השנה מחזירה לך 35%. שכירים יכולים לבקש שהזיכוי ייכנס כבר בתלוש, דרך האזור האישי באתר רשות המסים.`;
     }
+    if (totalBack && (A.biz || (B && B.biz))) advice += ' לבעלי עסק: הזיכוי ניתן בדוח השנתי, ולא דרך המקדמות. סכום שעובר את התקרה עובר לשלוש שנות המס הבאות.';
     const we = B ? 'תרמתם' : 'תרמת';
     if (totalBack && prev > 0 && room > 0) advice += ` כבר ${we} השנה ${fmt(prev)}, ולכן נשאר מקום לעוד ${fmt(room)} עם זיכוי, שמחזירים עד ${fmt(roomBack)}.`;
     if (totalBack && prev > 0 && room <= 0) advice += ` כבר ${we} השנה ${fmt(prev)}, וזה מנצל את כל הזיכוי האפשרי לשנה הזו. תרומה נוספת לא תחזיר מס השנה, אבל היא עדיין מגיעה במלואה למשפחות.`;
@@ -143,12 +149,39 @@
   buildMonths();
   root.addEventListener('input', e => {
     const t = e.target;
-    if (t.matches('[data-m], #plan-prev')) { const v = toNum(t.value); t.value = v ? Math.round(v).toLocaleString('en-US') : ''; }
+    if (t.matches('[data-m], [data-mono], [data-biz], #plan-prev')) { const v = toNum(t.value); t.value = v ? Math.round(v).toLocaleString('en-US') : ''; }
     render();
   });
   root.addEventListener('click', e => {
     const m = e.target.closest('[data-mode-p]');
     if (m) { setCouple(m.dataset.modeP === 'couple'); return; }
+    const src = e.target.closest('[data-src]');
+    if (src) {
+      const p = src.dataset.src, el = pel(p), key = src.dataset.v;
+      const on = !src.classList.contains('is-on');
+      const other = root.querySelector(`[data-src="${p}"][data-v="${key === 'sal' ? 'biz' : 'sal'}"]`);
+      if (!on && !other.classList.contains('is-on')) return; // לפחות מקור אחד
+      src.classList.toggle('is-on', on); src.setAttribute('aria-pressed', on);
+      el.dataset[key] = on ? '1' : '0';
+      root.querySelector(`[data-${key === 'sal' ? 'salbox' : 'bizbox'}="${p}"]`).hidden = !on;
+      if (on) root.querySelector(key === 'sal' ? `[data-mono="${p}"]` : `[data-biz="${p}"]`).focus();
+      render(); return;
+    }
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      const p = more.dataset.more, el = pel(p), box = root.querySelector(`[data-detail="${p}"]`);
+      const open = el.dataset.detail !== '1';
+      const mono = root.querySelector(`[data-mono="${p}"]`);
+      const ms = [...root.querySelectorAll(`[data-m^="${p}"]`)];
+      if (open) { if (toNum(mono.value)) ms.forEach(i => { if (!toNum(i.value)) i.value = mono.value; }); }
+      else { const f = ms.map(i => toNum(i.value)).filter(Boolean); mono.value = f.length ? Math.round(f.reduce((a, b) => a + b, 0) / f.length).toLocaleString('en-US') : mono.value; }
+      el.dataset.detail = open ? '1' : '0';
+      box.hidden = !open; more.setAttribute('aria-expanded', open);
+      more.firstChild.textContent = open ? 'חזרה לסכום חודשי אחד ' : 'לפרט לפי חודשים ';
+      more.querySelector('small').hidden = open;
+      mono.closest('.plan__mono').classList.toggle('is-off', open); mono.disabled = open;
+      render(); return;
+    }
     const s = e.target.closest('[data-sex]');
     if (s) { root.querySelectorAll(`[data-sex="${s.dataset.sex}"]`).forEach(b => b.classList.toggle('is-on', b === s)); render(); return; }
     const f = e.target.closest('[data-fill]');
@@ -169,7 +202,11 @@
   window.ChaimPlan = {
     fillMonthly(gross) {
       if (!gross) return;
-      root.querySelectorAll('[data-m^="a"]').forEach(i => { i.value = Math.round(gross).toLocaleString('en-US'); });
+      const v = Math.round(gross).toLocaleString('en-US');
+      root.querySelector('[data-mono="a"]').value = v;
+      root.querySelectorAll('[data-m^="a"]').forEach(i => { i.value = v; });
+      const salBtn = root.querySelector('[data-src="a"][data-v="sal"]');
+      if (!salBtn.classList.contains('is-on')) salBtn.click();
       render();
     }
   };
