@@ -288,21 +288,69 @@
     });
   }
 
-  // ---------- סרטונים: נטענים רק בלחיצה ----------
-  function setupVideos() {
-    document.querySelectorAll('.vid').forEach(f => {
-      const v = f.querySelector('video'), btn = f.querySelector('.vid__play'), msg = f.querySelector('.vid__blocked');
-      const start = () => {
-        document.querySelectorAll('.vid video').forEach(o => { if (o !== v) o.pause(); });
-        if (!v.src) v.src = v.dataset.src;
-        v.controls = true;
-        f.classList.add('is-on');
-        v.play().catch(() => {});
-      };
-      btn.addEventListener('click', start);
-      v.addEventListener('play', () => { f.classList.add('is-on'); document.querySelectorAll('.vid video').forEach(o => { if (o !== v) o.pause(); }); });
-      v.addEventListener('error', () => { if (v.src) { msg.hidden = false; f.classList.add('is-err'); } });
+  // ---------- סרטונים: נבנים מרשימה (נערכת באזור הניהול), נטענים רק בלחיצה ----------
+  const DEFAULT_VIDEOS = [
+    { id: 'tishrei', src: 'assets/video/tishrei.mp4', poster: 'assets/video/tishrei.jpg', title: 'סיכום חלוקת חודש תשרי תשפ"ז', shape: 'wide' },
+    { id: 'pesach', src: 'assets/video/pesach.mp4', poster: 'assets/video/pesach.jpg', title: 'חלוקת קמחא דפסחא', shape: 'wide' },
+    { id: 'shavuot', src: 'assets/video/shavuot.mp4', poster: 'assets/video/shavuot.jpg', title: 'חלוקת מוצרי חלב לשבועות', shape: 'wide' },
+    { id: 'prep', src: 'assets/video/prep.mp4', poster: 'assets/video/prep.jpg', title: 'ההכנות לחלוקת הפסח', shape: 'tall' },
+    { id: 'night', src: 'assets/video/night.mp4', poster: 'assets/video/night.jpg', title: 'ערב החלוקה', shape: 'tall' }
+  ];
+  const safeSrc = s => typeof s === 'string' && /^(assets\/video\/|videos\/)[\w\-./]+$/.test(s);
+  function videoList() {
+    try {
+      const raw = window.LazySite && window.LazySite.current('videos.list');
+      const list = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(list)) return list.filter(v => v && safeSrc(v.src) && (!v.poster || safeSrc(v.poster)));
+    } catch { /* רשימה פגומה: חוזרים לברירת המחדל */ }
+    return DEFAULT_VIDEOS;
+  }
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  function videoCard(v, cls) {
+    const f = document.createElement('figure');
+    f.className = 'vid ' + cls;
+    f.innerHTML = `<div class="vid__box"><video preload="none" playsinline></video>
+      <button type="button" class="vid__play">${PLAY}</button>
+      <p class="vid__blocked" hidden>הסרטון לא נטען. אם יש לך סינון, ייתכן שהוא עוד ממתין לאישור.</p></div><figcaption></figcaption>`;
+    const vid = f.querySelector('video');
+    if (v.poster) vid.poster = v.poster;
+    vid.dataset.src = v.src;
+    f.querySelector('figcaption').textContent = v.title || '';
+    f.querySelector('.vid__play').setAttribute('aria-label', 'הפעלת הסרטון: ' + (v.title || ''));
+    return f;
+  }
+  function renderVideos(list) {
+    const box = $('vids');
+    if (!box) return;
+    list = list || videoList();
+    box.replaceChildren();
+    const sec = $('videos');
+    if (sec) sec.hidden = !list.length;
+    if (!list.length) return;
+    const [first, ...rest] = list;
+    box.append(videoCard(first, 'vid--feat'));
+    const wide = rest.filter(v => v.shape !== 'tall'), tall = rest.filter(v => v.shape === 'tall');
+    if (wide.length) { const g = document.createElement('div'); g.className = 'vids__wide'; wide.forEach(v => g.append(videoCard(v, 'vid--wide'))); box.append(g); }
+    if (tall.length) { const g = document.createElement('div'); g.className = 'vids__tall'; tall.forEach(v => g.append(videoCard(v, 'vid--tall'))); box.append(g); }
+    box.querySelectorAll('.vid').forEach(wireVideo);
+  }
+  function wireVideo(f) {
+    const v = f.querySelector('video'), btn = f.querySelector('.vid__play'), msg = f.querySelector('.vid__blocked');
+    const others = () => document.querySelectorAll('.vid video').forEach(o => { if (o !== v) o.pause(); });
+    btn.addEventListener('click', () => {
+      others();
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      v.controls = true;
+      f.classList.add('is-on');
+      v.play().catch(() => {});
     });
+    v.addEventListener('play', () => { f.classList.add('is-on'); others(); });
+    v.addEventListener('error', () => { if (v.getAttribute('src')) { msg.hidden = false; f.classList.add('is-err'); } });
+  }
+  function setupVideos() {
+    renderVideos();
+    document.addEventListener('lazysite:ready', () => renderVideos());
+    window.ChaimVideos = { defaults: DEFAULT_VIDEOS, list: videoList, render: renderVideos };
   }
 
   // ---------- שליחה לחבר ----------

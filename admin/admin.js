@@ -195,6 +195,7 @@
   // ---------- המסך הראשי ----------
   const TABS = [
     { id: 'texts', label: 'טקסטים' },
+    { id: 'videos', label: 'סרטונים' },
     { id: 'removals', label: 'הסרות מהתפוצה' },
     { id: 'images', label: 'לוגו ותמונות' },
     { id: 'settings', label: 'פרטי קשר וצבעים' }
@@ -249,7 +250,7 @@
     tab = id;
     root.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('adm-tab--on', b.dataset.tab === id));
     const main = root.querySelector('.adm-main');
-    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings, removals: viewRemovals })[id](main);
+    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings, removals: viewRemovals, videos: viewVideos })[id](main);
   }
 
   function markDirty(key, value) {
@@ -315,6 +316,144 @@
       if (del && confirm('למחוק את הכתובת מרשימת ההסרות? היא תחזור לקבל מיילים.')) {
         const { error } = await sb.from('chaim_unsubscribes').delete().eq('email', del.dataset.del);
         if (!error) { const i = uniq.findIndex(r => r.email === del.dataset.del); uniq.splice(i, 1); draw(); }
+      }
+    };
+  }
+
+
+  // ---------- סרטונים: סדר, כותרות, מחיקה והעלאה עם כיווץ בדפדפן ----------
+  // הסרטון מכווץ כאן במחשב, עולה זמנית ל-Supabase, ופונקציה בשרת מעבירה אותו לאחסון של האתר (GitHub).
+  function compressVideo(file, onProgress) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.src = url; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+      v.onerror = () => reject(new Error('הקובץ לא נפתח. נסו קובץ MP4.'));
+      v.onloadedmetadata = async () => {
+        try {
+          const H = Math.min(480, v.videoHeight), W = Math.round(v.videoWidth * H / v.videoHeight / 2) * 2;
+          const shape = v.videoWidth >= v.videoHeight ? 'wide' : 'tall';
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const x = c.getContext('2d');
+          // תמונת פתיחה מהשנייה ה-5 (או מ-20% מהסרטון)
+          v.currentTime = Math.min(5, v.duration * 0.2);
+          await new Promise(r => { v.onseeked = r; });
+          x.drawImage(v, 0, 0, W, H);
+          const poster = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+          v.currentTime = 0;
+          await new Promise(r => { v.onseeked = r; });
+          const ac = new AudioContext();
+          const dest = ac.createMediaStreamDestination();
+          try { ac.createMediaElementSource(v).connect(dest); } catch { /* בלי שמע */ }
+          const stream = new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+          const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
+          const type = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+          if (!type) throw new Error('הדפדפן הזה לא יודע לכווץ סרטונים. נסו בכרום במחשב.');
+          const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 420000, audioBitsPerSecond: 64000 });
+          const chunks = [];
+          rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+          rec.onstop = () => {
+            ac.close(); URL.revokeObjectURL(url);
+            resolve({ blob: new Blob(chunks, { type: type.split(';')[0] }), poster, shape, ext: type.includes('mp4') ? 'mp4' : 'webm' });
+          };
+          let stopped = false;
+          const draw = () => {
+            if (stopped) return;
+            x.drawImage(v, 0, 0, W, H);
+            onProgress(Math.min(99, Math.round(v.currentTime / v.duration * 100)));
+            if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(draw); else requestAnimationFrame(draw);
+          };
+          v.onended = () => { stopped = true; setTimeout(() => rec.stop(), 300); };
+          rec.start(1000);
+          await ac.resume();
+          await v.play();
+          draw();
+        } catch (e) { reject(e); }
+      };
+    });
+  }
+
+  async function viewVideos(main) {
+    const C = window.ChaimVideos;
+    let list = (C ? C.list() : []).map(v => ({ ...v }));
+    const persist = async () => {
+      const json = JSON.stringify(list);
+      S.preview('videos.list', json);
+      if (C) C.render(list);
+      await api.saveContent({ 'videos.list': json });
+      toast('נשמר. השינוי כבר באתר.');
+    };
+    const draw = () => {
+      root.querySelector('[data-count="videos"]').textContent = list.length || '';
+      main.innerHTML = `
+        <div class="adm-head"><div><h2>סרטונים</h2><p>הסרטון הראשון ברשימה מוצג גדול בראש האזור. סרטון חדש מכווץ כאן במחשב לפני ההעלאה, כדי שייטען מהר וישמור על האתר קל.</p></div></div>
+        <div class="adm-card adm-vup">
+          <h3>הוספת סרטון</h3>
+          <label class="adm-field"><span>כותרת</span><input class="adm-input" data-vtitle placeholder="למשל: חלוקת חנוכה תשפ״ז"></label>
+          <label class="adm-field"><span>קובץ וידאו</span><input type="file" accept="video/*" data-vfile></label>
+          <button class="adm-btn adm-btn--yellow" data-vup>כיווץ והעלאה</button>
+          <p class="adm-vup__st" data-vst></p>
+          <p class="adm-hint">הכיווץ נמשך בערך כאורך הסרטון. השאירו את הלשונית הזו פתוחה וגלויה עד הסוף.</p>
+        </div>
+        <div class="adm-vlist">
+          ${list.map((v, i) => `
+            <article class="adm-card adm-vrow" data-i="${i}">
+              ${v.poster ? `<img src="${esc(v.poster)}" alt="">` : '<span class="adm-vrow__ph"></span>'}
+              <input class="adm-input" data-title="${i}" value="${esc(v.title || '')}" aria-label="כותרת הסרטון">
+              <span class="adm-pill">${v.shape === 'tall' ? 'לאורך' : 'לרוחב'}</span>
+              <div class="adm-vrow__btns">
+                <button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-up="${i}" ${i ? '' : 'disabled'} aria-label="למעלה">↑</button>
+                <button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-down="${i}" ${i < list.length - 1 ? '' : 'disabled'} aria-label="למטה">↓</button>
+                <button class="adm-link adm-link--danger" data-vdel="${i}">הסרה מהאתר</button>
+              </div>
+            </article>`).join('') || '<p class="adm-empty">אין סרטונים באתר.</p>'}
+        </div>`;
+    };
+    draw();
+    main.onchange = async e => {
+      const t = e.target.closest('[data-title]');
+      if (t) { list[+t.dataset.title].title = t.value.trim(); await persist(); }
+    };
+    main.onclick = async e => {
+      const up = e.target.closest('[data-up]'), down = e.target.closest('[data-down]'), del = e.target.closest('[data-vdel]');
+      if (up || down) {
+        const i = +(up ? up.dataset.up : down.dataset.down), j = up ? i - 1 : i + 1;
+        [list[i], list[j]] = [list[j], list[i]]; draw(); await persist(); return;
+      }
+      if (del) {
+        if (!confirm('להסיר את הסרטון מהאתר?')) return;
+        list.splice(+del.dataset.vdel, 1); draw(); await persist(); return;
+      }
+      if (e.target.closest('[data-vup]')) {
+        const file = main.querySelector('[data-vfile]').files[0];
+        const title = main.querySelector('[data-vtitle]').value.trim();
+        const st = main.querySelector('[data-vst]');
+        const btn = e.target.closest('[data-vup]');
+        if (!file) { st.textContent = 'בחרו קובץ וידאו.'; return; }
+        if (!S.LIVE) { st.textContent = 'העלאת סרטונים עובדת רק באתר החי.'; return; }
+        btn.disabled = true;
+        try {
+          st.textContent = 'מכווץ את הסרטון... 0%';
+          const out = await compressVideo(file, pct => { st.textContent = `מכווץ את הסרטון... ${pct}%`; });
+          const mb = (out.blob.size / 1048576).toFixed(1);
+          if (out.blob.size > 90 * 1048576) throw new Error(`הסרטון יצא ${mb} מגה, גדול מדי. נסו סרטון קצר יותר.`);
+          st.textContent = `מעלה (${mb} מגה)...`;
+          const id = 'v' + Date.now().toString(36);
+          const tmp = `chaim-videos-tmp/${id}`;
+          let r = await sb.storage.from('site').upload(`${tmp}.${out.ext}`, out.blob, { contentType: out.blob.type, upsert: true });
+          if (r.error) throw r.error;
+          r = await sb.storage.from('site').upload(`${tmp}.jpg`, out.poster, { contentType: 'image/jpeg', upsert: true });
+          if (r.error) throw r.error;
+          st.textContent = 'מעביר לאחסון של האתר...';
+          const { data, error } = await sb.functions.invoke('chaim-video', { body: { id, ext: out.ext } });
+          if (error || !data || !data.src) throw new Error((data && data.error) || 'ההעברה לאחסון נכשלה.');
+          list.unshift({ id, src: data.src, poster: data.poster, title: title || file.name.replace(/\.[^.]+$/, ''), shape: out.shape });
+          await persist(); draw();
+          main.querySelector('[data-vst]').textContent = 'הסרטון נוסף. הוא יופיע באתר תוך דקה או שתיים, אחרי שהאחסון יתעדכן.';
+        } catch (err) {
+          st.textContent = 'לא הצלחנו: ' + (err.message || err);
+          btn.disabled = false;
+        }
       }
     };
   }

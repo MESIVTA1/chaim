@@ -153,3 +153,16 @@
 @media (prefers-reduced-motion: reduce) {
   .adm-btn, .adm-toast { transition: none; }
 }
+
+/* סרטונים */
+.adm-vup{display:grid;gap:10px;margin-bottom:16px}
+.adm-vup h3{font-size:18px;margin:0}
+.adm-vup .adm-field{display:grid;gap:4px}
+.adm-vup .adm-field span{font-weight:700;font-size:14px}
+.adm-vup__st{font-weight:700;min-height:22px;margin:0}
+.adm-vlist{display:grid;gap:10px}
+.adm-vrow{display:grid;grid-template-columns:96px 1fr auto auto;gap:12px;align-items:center}
+.adm-vrow img,.adm-vrow__ph{width:96px;height:56px;object-fit:cover;border-radius:8px;background:#ddd;display:block}
+.adm-vrow__btns{display:flex;gap:6px;align-items:center}
+@media (max-width:640px){.adm-vrow{grid-template-columns:72px 1fr}.adm-vrow img,.adm-vrow__ph{width:72px;height:44px}.adm-vrow .adm-pill,.adm-vrow__btns{grid-column:1/-1}}
+.adm-vrow input{width:100%;padding:9px 12px;border:2px solid var(--a-line);border-radius:12px;font:inherit;background:#fff}

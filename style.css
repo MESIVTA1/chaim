@@ -562,22 +562,24 @@ p{text-wrap:pretty}
 
 /* ===================== סרטונים ===================== */
 .videos{padding:100px 0 40px}
-.vids{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.videos[hidden]{display:none}
+.vids{display:grid;gap:22px}
+.vids__wide{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.vids__tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,270px));justify-content:center;gap:18px}
 .vid{margin:0}
-.vid--main{grid-column:1;grid-row:1}
-.vid--tall{grid-row:1 / span 2}
-.vid--wide{grid-column:1;grid-row:2}
 .vid__box{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--ink);box-shadow:var(--shadow-card)}
-.vid--main .vid__box,.vid--wide .vid__box{aspect-ratio:16/9}
-.vid--tall .vid__box{aspect-ratio:9/16;height:auto}
+.vid--feat .vid__box,.vid--wide .vid__box{aspect-ratio:16/9}
+.vid--tall .vid__box{aspect-ratio:9/16}
 .vid video{width:100%;height:100%;object-fit:cover;display:block;background:var(--ink)}
 .vid.is-on video{object-fit:contain}
 .vid__play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--accent-light),var(--accent) 55%,var(--accent-2));box-shadow:0 14px 34px rgb(0 0 0 / .35);display:grid;place-items:center;transition:transform .2s}
+.vid--feat .vid__play{width:104px;height:104px}
 .vid__play:hover{transform:scale(1.07)}
 .vid__play svg{width:36px;height:36px;fill:var(--ink);margin-left:6px}
 .vid.is-on .vid__play{display:none}
 .vid__blocked{position:absolute;inset:auto 12px 12px;background:rgb(255 255 255 / .94);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 12px;text-align:center}
 .vid figcaption{font-weight:800;font-size:17px;color:var(--ink);margin-top:10px;text-align:center}
+.vid--feat figcaption{font-size:20px}
 
 /* ===================== תזכורת ליומן ===================== */
 .calrem{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:transparent;border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;padding:9px 18px;cursor:pointer}
@@ -586,9 +588,7 @@ p{text-wrap:pretty}
 
 @media (max-width:980px){
   .slip,.back{grid-template-columns:1fr}
-  .vids{grid-template-columns:1fr 1fr}
-  .vid--main,.vid--wide{grid-column:1 / -1;grid-row:auto}
-  .vid--tall{grid-row:auto}
+  .vids__tall{grid-template-columns:repeat(2,1fr);justify-content:stretch}
 }
 @media (max-width:680px){
   .slip{padding:26px 18px}
@@ -598,8 +598,9 @@ p{text-wrap:pretty}
   .back{padding:24px 16px}
   .back__row{grid-template-columns:52px 1fr 92px}
   .back__last{inset-inline-start:40px}
-  .vids{gap:12px}
-  .vid__play{width:64px;height:64px}
+  .vids,.vids__wide,.vids__tall{gap:12px}
+  .vids__wide{grid-template-columns:1fr}
+  .vid__play,.vid--feat .vid__play{width:64px;height:64px}
 }
 
 /* ניגודיות (נגישות) */

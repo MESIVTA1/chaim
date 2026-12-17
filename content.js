@@ -165,6 +165,7 @@
     collectDefaults();
     try { Object.assign(state, await loadContent()); } catch { /* נשארים עם התוכן המקורי */ }
     apply(state);
+    document.dispatchEvent(new Event('lazysite:ready'));
     setupForm();
 
     if (new URLSearchParams(location.search).has('admin')) {
