@@ -766,3 +766,16 @@ p{text-wrap:pretty}
 .plan__where[open] summary{border-bottom:1px dashed var(--soft-line)}
 .plan__where>div{padding:10px 0 14px;font-size:15px;line-height:1.7;color:var(--text);display:grid;gap:8px}
 .plan__where ul{padding-inline-start:20px;display:grid;gap:4px}
+/* ===================== לבעלי עסקים ===================== */
+.biz{--soft:color-mix(in srgb,var(--yellow) 7%,#fff);--soft-line:color-mix(in srgb,var(--yellow) 22%,#fff);background:#fff;border:1px solid var(--soft-line);border-radius:var(--r-lg);padding:32px 34px;margin-bottom:34px;box-shadow:0 14px 40px color-mix(in srgb,var(--ink) 7%,transparent)}
+.biz__head{text-align:center;margin-bottom:22px}
+.biz__tag{display:inline-block;background:var(--soft);border:1px solid var(--soft-line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--gold-text)}
+.biz__h{font-family:var(--font-head);font-weight:400;font-size:clamp(26px,3.2vw,36px);color:var(--ink);line-height:1.1;margin-top:10px}
+.biz__list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.biz__item{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:18px}
+.biz__ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--soft-line);color:var(--gold-text);font-size:20px}
+.biz__item b{display:block;font-size:17.5px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.biz__item p{font-size:15.5px;line-height:1.65;color:var(--text)}
+.biz__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
+.biz__fine{font-size:13px;color:var(--muted);max-width:560px}
+@media (max-width:760px){.biz{padding:24px 14px}.biz__list{grid-template-columns:1fr}.biz__foot{flex-direction:column;align-items:stretch;text-align:center}}
