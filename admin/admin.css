@@ -180,3 +180,8 @@
 .adm-sub { font-size: 16px; margin: 18px 0 8px; }
 .adm-sub small { color: var(--a-muted); font-weight: 700; }
 .adm-lead__meta { font-size: 13px; color: var(--a-muted); margin-top: 4px; }
+.adm-subrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.adm-subrow .adm-sub { margin: 0; }
+.adm-filter { font-size: 13px; font-weight: 700; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.adm-ok { font-size: 11.5px; font-weight: 800; color: #1F6B3A; background: #E3F3E8; border-radius: 999px; padding: 2px 8px; margin-inline-start: auto; margin-inline-end: 8px; }
+.adm-sends + .adm-subrow, .adm-card.adm-sends { margin-bottom: 4px; }

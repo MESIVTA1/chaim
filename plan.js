@@ -225,7 +225,7 @@
     try {
       const r = await fetch(`${cfg.supabaseUrl}/functions/v1/chaim-mail`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey },
-        body: JSON.stringify({ to, ...last })
+        body: JSON.stringify({ to, ...last, consent: !!($('plan-consent') && $('plan-consent').checked) })
       });
       const j = await r.json().catch(() => ({}));
       if (j.ok) { say('נשלח! החישוב בדרך אליך. אם הוא לא מגיע תוך כמה דקות, כדאי להציץ גם בתיקיית הספאם או בקידומי מכירות.', true); email.value = ''; }

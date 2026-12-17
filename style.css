@@ -813,3 +813,5 @@ p{text-wrap:pretty}
 .plan__sendmsg.is-err{color:#A3361F}
 .plan__sendfine{font-size:12.5px;color:var(--muted)}
 @media (max-width:640px){.plan__send{padding:16px 14px}.plan__sendrow .btn{flex:1 1 100%}}
+.plan__consent{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;width:fit-content}
+.plan__consent input{width:20px;height:20px;accent-color:var(--blue);flex:none;cursor:pointer}

@@ -285,7 +285,7 @@
     let rows = [];
     try {
       if (!S.LIVE) throw new Error('demo');
-      const { data, error } = await sb.from('chaim_mail_sends').select('created_at,email,email_hash,couple,room,back').order('created_at', { ascending: false }).limit(5000);
+      const { data, error } = await sb.from('chaim_mail_sends').select('created_at,email,email_hash,couple,room,back,consent').order('created_at', { ascending: false }).limit(5000);
       if (error) throw error;
       rows = data;
     } catch { main.innerHTML = '<p class="adm-empty">לא הצלחנו לטעון את המונה. בדקו את החיבור לאינטרנט ונסו שוב.</p>'; return; }
@@ -305,8 +305,11 @@
     const max = Math.max(1, ...days.map(d => d.n));
     // רשימת הכתובות: כל כתובת פעם אחת, עם השליחה האחרונה
     const byMail = new Map();
-    rows.forEach(r => { if (!r.email) return; const x = byMail.get(r.email); if (x) x.n++; else byMail.set(r.email, { email: r.email, last: r.created_at, n: 1, room: r.room, back: r.back, couple: r.couple }); });
-    const list = [...byMail.values()];
+    rows.forEach(r => { if (!r.email) return; const x = byMail.get(r.email); if (x) { x.n++; if (r.consent) x.consent = true; } else byMail.set(r.email, { email: r.email, last: r.created_at, n: 1, room: r.room, back: r.back, couple: r.couple, consent: !!r.consent }); });
+    const all = [...byMail.values()];
+    const agreed = all.filter(r => r.consent).length;
+    let onlyAgreed = viewSends.onlyAgreed || false;
+    const list = onlyAgreed ? all.filter(r => r.consent) : all;
     const dateHe = d => new Date(d).toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
     root.querySelector('[data-count="sends"]').textContent = rows.length || '';
     main.innerHTML = `
@@ -325,19 +328,22 @@
         <div class="adm-bars">${days.map(d => `<div class="adm-bar" title="${d.label}: ${d.n}"><i style="height:${Math.round(d.n / max * 100)}%"></i><b>${d.n || ''}</b><span>${d.label}</span></div>`).join('')}</div>
         <p class="adm-note">${rows.length ? `${fmtN(couples)} מהשליחות היו של בני זוג. סך כל התרומות שהמחשבון הציע לשולחים: ${fmtN(potential)} ₪.` : 'עוד אין שליחות. ברגע שמישהו ישלח לעצמו את החישוב, הוא יופיע כאן.'}</p>
       </div>
-      <h3 class="adm-sub">הכתובות <small>(${fmtN(list.length)})</small></h3>
+      <div class="adm-subrow"><h3 class="adm-sub">הכתובות <small>(${fmtN(all.length)}, מתוכם ${fmtN(agreed)} ביקשו עדכונים)</small></h3>
+        <label class="adm-filter"><input type="checkbox" data-only ${onlyAgreed ? 'checked' : ''}> רק מי שביקש עדכונים</label></div>
       <div class="adm-leads">
         ${list.length ? list.map(r => `
           <article class="adm-card adm-lead">
-            <div class="adm-lead__head"><b dir="ltr">${esc(r.email)}</b><time>${esc(dateHe(r.last))}</time></div>
+            <div class="adm-lead__head"><b dir="ltr">${esc(r.email)}</b>${r.consent ? '<span class="adm-ok">ביקש עדכונים</span>' : ''}<time>${esc(dateHe(r.last))}</time></div>
             <div class="adm-lead__meta">אפשר לתרום עם זיכוי עד ${fmtN(r.room)} ₪, חוזר ${fmtN(r.back)} ₪${r.couple ? ' · בני זוג' : ''}${r.n > 1 ? ` · שלח ${r.n} פעמים` : ''}</div>
           </article>`).join('') : '<p class="adm-empty">עוד אין כתובות שמורות.</p>'}
       </div>`;
     main.onclick = e => {
       if (e.target.closest('[data-reload]')) return viewSends(main);
+      const only = e.target.closest('[data-only]');
+      if (only) { viewSends.onlyAgreed = only.checked; return viewSends(main); }
       if (e.target.closest('[data-csv]')) {
-        const csv = '\ufeff' + 'מייל,תאריך אחרון,כמה פעמים שלח,אפשר לתרום עם זיכוי עד,חוזר,בני זוג\n' +
-          list.map(r => [r.email, dateHe(r.last), r.n, r.room, r.back, r.couple ? 'כן' : 'לא'].join(',')).join('\n');
+        const csv = '\ufeff' + 'מייל,ביקש עדכונים,תאריך אחרון,כמה פעמים שלח,אפשר לתרום עם זיכוי עד,חוזר,בני זוג\n' +
+          list.map(r => [r.email, r.consent ? 'כן' : 'לא', dateHe(r.last), r.n, r.room, r.back, r.couple ? 'כן' : 'לא'].join(',')).join('\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
         a.download = 'שליחות-חישוב-למייל.csv'; a.click();
