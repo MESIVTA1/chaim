@@ -38,6 +38,8 @@
   }
 
   function personPoints(p) {
+    const exact = toNum(root.querySelector(`[data-ptotal="${p}"]`)?.value);
+    if (exact > 0) return exact;
     const fem = root.querySelector(`[data-sex="${p}"].is-on`)?.dataset.v === 'f';
     let pts = 2.25 + (fem ? 0.5 : 0) + toNum(root.querySelector(`[data-extra="${p}"]`).value);
     // ילדים: אצל בני זוג האם מקבלת את חלק האם והאב את חלק האב. ביחיד: לפי המין שנבחר.
@@ -59,7 +61,18 @@
     return { income, filled, points, tax, maxBack, maxDon: maxBack / CREDIT };
   }
 
+  function showPoints() {
+    ['a', 'b'].forEach(p => {
+      const el = root.querySelector(`[data-pts-show="${p}"]`); if (!el) return;
+      const exact = toNum(root.querySelector(`[data-ptotal="${p}"]`).value) > 0;
+      el.textContent = personPoints(p).toLocaleString('en-US');
+      root.querySelector(`[data-pts-src="${p}"]`).textContent = exact ? 'לפי המספר מהתלוש' : 'לפי הפרטים שמילאתם';
+      root.querySelector(`[data-person="${p}"]`).classList.toggle('is-exact', exact);
+    });
+  }
+
   function render() {
+    showPoints();
     const A = person('a'), B = couple ? person('b') : null;
     const prev = toNum($('plan-prev').value);
     const out = $('plan-out');

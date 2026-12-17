@@ -168,7 +168,11 @@
             <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
             <div class="plan__months" data-months="a"></div>
             <button type="button" class="plan__fill" data-fill="a">אותו סכום בכל החודשים</button>
-            <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, חייל משוחרר, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="a" placeholder="0"></label>
+            <div class="plan__pts">
+              <div class="plan__ptsum"><span>נקודות זיכוי בחישוב</span><b class="num" data-pts-show="a">2.25</b><small data-pts-src="a">לפי הפרטים שמילאתם</small></div>
+              <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, שירות צבאי או לאומי, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="a" placeholder="0"></label>
+              <label class="plan__exact"><span>יש לך את המספר מהתלוש? <small>(אם תקליד אותו, הוא יחליף את החישוב)</small></span><input type="text" inputmode="decimal" data-ptotal="a" placeholder="למשל 6.75"></label>
+            </div>
           </div>
           <div class="plan__p" data-person="b">
             <div class="plan__ph"><b data-name="b">האישה</b>
@@ -180,13 +184,30 @@
             <p class="plan__lbl">ברוטו בתלוש, בכל חודש</p>
             <div class="plan__months" data-months="b"></div>
             <button type="button" class="plan__fill" data-fill="b">אותו סכום בכל החודשים</button>
-            <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, חייל משוחרר, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="b" placeholder="0"></label>
+            <div class="plan__pts">
+              <div class="plan__ptsum"><span>נקודות זיכוי בחישוב</span><b class="num" data-pts-show="b">2.25</b><small data-pts-src="b">לפי הפרטים שמילאתם</small></div>
+              <label class="plan__extra"><span>נקודות זיכוי נוספות <small>(תואר, שירות צבאי או לאומי, יישוב מזכה. לא חובה)</small></span><input type="text" inputmode="decimal" data-extra="b" placeholder="0"></label>
+              <label class="plan__exact"><span>יש לך את המספר מהתלוש? <small>(אם תקליד אותו, הוא יחליף את החישוב)</small></span><input type="text" inputmode="decimal" data-ptotal="b" placeholder="למשל 6.75"></label>
+            </div>
           </div>
       </div>
       <div class="plan__kids">
         <p class="plan__lbl">ילדים <small>(הגיל שהילד מגיע אליו השנה. משפיע על נקודות הזיכוי)</small></p>
         <div class="plan__kgrid"><div class="plan__kid"><span>נולד השנה</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k0" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k0" placeholder="0" aria-label="נולד השנה"><button type="button" data-kstep="1" data-kid2="k0" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 1 עד 2</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k12" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k12" placeholder="0" aria-label="גיל 1 עד 2"><button type="button" data-kstep="1" data-kid2="k12" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 3</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k3" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k3" placeholder="0" aria-label="גיל 3"><button type="button" data-kstep="1" data-kid2="k3" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 4 עד 5</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k45" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k45" placeholder="0" aria-label="גיל 4 עד 5"><button type="button" data-kstep="1" data-kid2="k45" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 6 עד 17</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k617" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k617" placeholder="0" aria-label="גיל 6 עד 17"><button type="button" data-kstep="1" data-kid2="k617" aria-label="עוד">+</button></div></div><div class="plan__kid"><span>גיל 18</span><div class="plan__step"><button type="button" data-kstep="-1" data-kid2="k18" aria-label="פחות">−</button><input type="text" inputmode="numeric" data-kid="k18" placeholder="0" aria-label="גיל 18"><button type="button" data-kstep="1" data-kid2="k18" aria-label="עוד">+</button></div></div></div>
       </div>
+      <details class="plan__where">
+        <summary>איפה מוצאים את מספר נקודות הזיכוי?</summary>
+        <div>
+          <p><b>לא חובה לדעת אותו.</b> המחשבון מחשב לבד: 2.25 נקודות לכל תושב, עוד חצי נקודה לאישה, ונקודות לילדים לפי הגיל. מי שלא בטוח, משאיר את השדות ריקים.</p>
+          <p><b>מי שרוצה את המספר המדויק</b> מוצא אותו:</p>
+          <ul>
+            <li><b>בתלוש השכר:</b> בשורה "נקודות זיכוי" או "נ.ז.", בדרך כלל ליד פרטי העובד או ליד חישוב המס.</li>
+            <li><b>בטופס 106:</b> הטופס השנתי שהמעסיק נותן בסוף השנה.</li>
+            <li><b>בטופס 101:</b> הטופס שממלאים אצל המעסיק בתחילת השנה. לפיו נקבעות הנקודות.</li>
+          </ul>
+          <p>נקודות נוספות ניתנות למשל על תואר אקדמי, שירות צבאי או לאומי, מגורים ביישוב מזכה, ילד עם מוגבלות או הורה יחיד. הן מופיעות בתלוש בתוך המספר הכולל.</p>
+        </div>
+      </details>
       <label class="plan__prev"><span>כמה כבר תרמתם השנה <small>(לכל המוסדות עם סעיף 46)</small></span><span class="field__in"><input id="plan-prev" type="text" inputmode="numeric" placeholder="0"><i>₪</i></span></label>
       <div class="plan__out" id="plan-out" aria-live="polite"></div>
       <p class="plan__fine">הערכה לפי מדרגות המס ושווי נקודת הזיכוי לשנת 2026, מתוך הברוטו בלי הפרשות לפנסיה וזיכויים מיוחדים. בפועל המס יכול להיות מעט נמוך יותר. זה לא ייעוץ מס.</p>
