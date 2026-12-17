@@ -691,3 +691,60 @@ p{text-wrap:pretty}
   .plan__big{grid-template-columns:1fr}
   .plan__big b{font-size:28px}
 }
+
+/* ===================== מחשבון מתקדם: עיצוב קליל ===================== */
+.plan{--soft:color-mix(in srgb,var(--yellow) 7%,#fff);--soft-line:color-mix(in srgb,var(--yellow) 22%,#fff);
+  box-shadow:0 14px 40px color-mix(in srgb,var(--ink) 8%,transparent);border-color:var(--soft-line);padding:38px 34px}
+.plan__p0{font-size:17px}
+/* מתג יחיד / בני זוג: גלולה רכה */
+.plan__mode{background:var(--soft);border:1px solid var(--soft-line);border-radius:999px;padding:5px;gap:4px}
+.plan .opt{border:0;background:transparent;border-radius:999px;min-height:44px;font-weight:700;color:var(--muted);box-shadow:none}
+.plan .opt:hover{color:var(--ink);background:color-mix(in srgb,#fff 70%,transparent)}
+.plan .opt.is-on{background:#fff;color:var(--ink);box-shadow:0 3px 10px color-mix(in srgb,var(--ink) 12%,transparent)}
+.plan__sex{background:var(--soft);border:1px solid var(--soft-line);border-radius:999px;padding:3px;gap:2px}
+.plan .opt--sm{min-height:32px;font-size:14px;padding:2px 14px}
+/* כרטיס לכל אדם */
+.plan__p{background:#fff;border:1px solid var(--soft-line);border-radius:20px;padding:20px 20px 16px}
+.plan__ph b{font-size:19px;font-weight:800}
+.plan__lbl{font-weight:700;font-size:15px;color:var(--muted)}
+.plan__months{gap:8px 10px}
+.pm{display:grid;gap:3px}
+.pm>span{font-size:12.5px;font-weight:700;color:var(--muted);padding-inline-start:4px}
+.plan .pm input,.plan .plan__extra input,.plan .plan__step input{border:1px solid transparent;background:var(--soft);border-radius:12px;padding:8px 10px;font-weight:700;transition:border-color .2s,box-shadow .2s,background .2s}
+.plan .pm input::placeholder{color:color-mix(in srgb,var(--ink) 30%,#fff)}
+.plan .pm input:focus,.plan .plan__extra input:focus,.plan .plan__step input:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.plan__fill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--soft);border:1px solid var(--soft-line);border-radius:999px;padding:5px 14px;margin-top:12px;font-size:13.5px;transition:background .2s}
+.plan__fill:hover{background:color-mix(in srgb,var(--yellow) 16%,#fff)}
+.plan__extra{font-size:14px;font-weight:700;color:var(--muted)}
+/* ילדים */
+.plan__kids{background:var(--soft);border-radius:20px;padding:18px 20px}
+.plan__kid{background:#fff;border-radius:16px;padding:10px 8px;box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 5%,transparent)}
+.plan__kid>span{font-weight:700;color:var(--muted);font-size:13.5px}
+.plan__step{grid-template-columns:32px 1fr 32px}
+.plan__step button{height:32px;width:32px;border-radius:50%;background:#fff;border:1px solid var(--soft-line);color:var(--ink);font-weight:700;font-size:17px;transition:background .2s,border-color .2s}
+.plan__step button:hover{background:color-mix(in srgb,var(--yellow) 18%,#fff);border-color:var(--accent)}
+.plan .plan__step input{background:transparent;padding:4px 0;font-size:18px}
+.plan__prev{font-weight:700;color:var(--muted)}
+/* תוצאה: בהירה ונעימה */
+.plan__out{transition:opacity .25s}
+.plan__big>div{background:color-mix(in srgb,var(--blue) 7%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--blue) 14%,#fff);border-radius:20px;padding:18px 22px}
+.plan__big span{color:var(--muted);font-size:15px}
+.plan__big b{color:var(--ink);font-weight:800}
+.plan__big .is-gold{background:color-mix(in srgb,var(--yellow) 16%,#fff);border-color:color-mix(in srgb,var(--yellow) 38%,#fff)}
+.plan__big .is-gold span{color:var(--muted)}
+.plan__big .is-gold b{color:var(--gold-text)}
+.plan__card{background:#fff;border-color:var(--soft-line);border-radius:18px}
+.plan__card h4{font-weight:800}
+.plan__card dl div{padding:4px 0;border-bottom:1px dashed var(--soft-line)}
+.plan__card dl div:last-child{border-bottom:0}
+.plan__card dd{font-weight:800}
+.plan__advice{background:var(--soft);border:1px solid var(--soft-line);border-inline-start:4px solid var(--accent);border-radius:16px;line-height:1.65}
+.plan__empty{background:var(--soft);border:1px dashed var(--soft-line);font-weight:600}
+@media (max-width:640px){
+  .plan{padding:24px 14px}
+  .plan__p{padding:16px 12px 14px}
+  .plan__kids{padding:14px 12px}
+}
+.plan .plan__prev .field__in{border:1px solid var(--soft-line);background:var(--soft);border-radius:14px;box-shadow:none}
+.plan .plan__prev .field__in:focus-within{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.plan .plan__prev .field__in input{background:transparent}
