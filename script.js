@@ -231,8 +231,10 @@
     render();
     // נתונים מקורא התלוש
     window.ChaimWiz = {
-      apply({ income = 0, taxPaid = 0 }) {
-        wiz.who = 'person'; wiz.tax = 'salary';
+      apply({ income = 0, taxPaid = 0, prev: pv = null, donation = null, tax: tx = 'salary' }) {
+        wiz.who = 'person'; wiz.tax = tx;
+        if (pv !== null) { wiz.prev = Math.round(pv); prev.value = wiz.prev ? wiz.prev.toLocaleString('en-US') : ''; }
+        if (donation !== null && donation > 0) { wiz.donation = Math.round(donation); don.value = wiz.donation.toLocaleString('en-US'); }
         box.querySelectorAll('.opt').forEach(x => {
           const on = wiz[x.dataset.k] === x.dataset.v; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', on);
         });

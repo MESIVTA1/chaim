@@ -130,6 +130,11 @@
     if (sendBox) sendBox.hidden = false;
     if (suggest < 100) suggest = 540; // אין זיכוי לנצל: מציעים את מסלול שבת מברכים
     last.amount = suggest;
+    // ממלאים גם את המחשבון שמתחת ("זכאות"), לפי מי שכדאי לרשום על שמו את הקבלה
+    if (window.ChaimWiz) {
+      const best = B && B.maxDon > A.maxDon ? B : A;
+      window.ChaimWiz.apply({ income: best.income, taxPaid: best.tax, prev, donation: suggest, tax: best.biz && !best.sal ? 'self' : 'salary' });
+    }
     out.innerHTML = `
       <div class="plan__big">
         <div><span>אפשר לתרום השנה עם זיכוי מלא עד</span><b class="num">${fmt(prev > 0 ? room : totalMaxDon)}</b></div>
