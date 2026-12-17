@@ -285,7 +285,7 @@
     let rows = [];
     try {
       if (!S.LIVE) throw new Error('demo');
-      const { data, error } = await sb.from('chaim_mail_sends').select('created_at,email_hash,couple,room,back').order('created_at', { ascending: false }).limit(5000);
+      const { data, error } = await sb.from('chaim_mail_sends').select('created_at,email,email_hash,couple,room,back').order('created_at', { ascending: false }).limit(5000);
       if (error) throw error;
       rows = data;
     } catch { main.innerHTML = '<p class="adm-empty">לא הצלחנו לטעון את המונה. בדקו את החיבור לאינטרנט ונסו שוב.</p>'; return; }
@@ -303,11 +303,16 @@
     for (let i = 13; i >= 0; i--) { const t = Date.now() - i * 864e5; days.push({ k: dayKey(t), label: new Date(t).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', timeZone: 'Asia/Jerusalem' }), n: 0 }); }
     rows.forEach(r => { const d = days.find(x => x.k === dayKey(r.created_at)); if (d) d.n++; });
     const max = Math.max(1, ...days.map(d => d.n));
+    // רשימת הכתובות: כל כתובת פעם אחת, עם השליחה האחרונה
+    const byMail = new Map();
+    rows.forEach(r => { if (!r.email) return; const x = byMail.get(r.email); if (x) x.n++; else byMail.set(r.email, { email: r.email, last: r.created_at, n: 1, room: r.room, back: r.back, couple: r.couple }); });
+    const list = [...byMail.values()];
+    const dateHe = d => new Date(d).toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
     root.querySelector('[data-count="sends"]').textContent = rows.length || '';
     main.innerHTML = `
       <div class="adm-head">
-        <div><h2>שליחות למייל</h2><p>כמה פעמים נשלח החישוב מהמחשבון המתקדם למייל. כתובות המייל עצמן לא נשמרות כאן, רק המספרים.</p></div>
-        <button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-reload>רענון</button>
+        <div><h2>שליחות למייל</h2><p>מי ששלח לעצמו את החישוב מהמחשבון המתקדם. הכתובות נשמרות מ־ח' טבת תשפ"ז.</p></div>
+        <div class="adm-head__btns"><button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-csv ${list.length ? '' : 'disabled'}>הורדה לאקסל</button><button class="adm-btn adm-btn--ghost-dark adm-btn--sm" data-reload>רענון</button></div>
       </div>
       <div class="adm-stats adm-stats--2x2">
         <div class="adm-stat"><b>${fmtN(rows.length)}</b><span>שליחות בסך הכל</span></div>
@@ -319,8 +324,25 @@
         <h3>14 הימים האחרונים</h3>
         <div class="adm-bars">${days.map(d => `<div class="adm-bar" title="${d.label}: ${d.n}"><i style="height:${Math.round(d.n / max * 100)}%"></i><b>${d.n || ''}</b><span>${d.label}</span></div>`).join('')}</div>
         <p class="adm-note">${rows.length ? `${fmtN(couples)} מהשליחות היו של בני זוג. סך כל התרומות שהמחשבון הציע לשולחים: ${fmtN(potential)} ₪.` : 'עוד אין שליחות. ברגע שמישהו ישלח לעצמו את החישוב, הוא יופיע כאן.'}</p>
+      </div>
+      <h3 class="adm-sub">הכתובות <small>(${fmtN(list.length)})</small></h3>
+      <div class="adm-leads">
+        ${list.length ? list.map(r => `
+          <article class="adm-card adm-lead">
+            <div class="adm-lead__head"><b dir="ltr">${esc(r.email)}</b><time>${esc(dateHe(r.last))}</time></div>
+            <div class="adm-lead__meta">אפשר לתרום עם זיכוי עד ${fmtN(r.room)} ₪, חוזר ${fmtN(r.back)} ₪${r.couple ? ' · בני זוג' : ''}${r.n > 1 ? ` · שלח ${r.n} פעמים` : ''}</div>
+          </article>`).join('') : '<p class="adm-empty">עוד אין כתובות שמורות.</p>'}
       </div>`;
-    main.onclick = e => { if (e.target.closest('[data-reload]')) viewSends(main); };
+    main.onclick = e => {
+      if (e.target.closest('[data-reload]')) return viewSends(main);
+      if (e.target.closest('[data-csv]')) {
+        const csv = '\ufeff' + 'מייל,תאריך אחרון,כמה פעמים שלח,אפשר לתרום עם זיכוי עד,חוזר,בני זוג\n' +
+          list.map(r => [r.email, dateHe(r.last), r.n, r.room, r.back, r.couple ? 'כן' : 'לא'].join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'שליחות-חישוב-למייל.csv'; a.click();
+      }
+    };
   }
 
   async function viewRemovals(main) {

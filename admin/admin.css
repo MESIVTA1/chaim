@@ -176,3 +176,7 @@
 .adm-bar span { font-size: 9.5px; color: var(--a-muted); margin-top: 4px; white-space: nowrap; transform: rotate(-45deg); transform-origin: center; height: 18px; }
 .adm-bars { padding-bottom: 14px; }
 .adm-note { font-size: 13px; color: var(--a-muted); margin-top: 12px; line-height: 1.6; }
+.adm-head__btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.adm-sub { font-size: 16px; margin: 18px 0 8px; }
+.adm-sub small { color: var(--a-muted); font-weight: 700; }
+.adm-lead__meta { font-size: 13px; color: var(--a-muted); margin-top: 4px; }
