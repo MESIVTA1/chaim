@@ -273,7 +273,7 @@
     if (!b) return;
     b.addEventListener('click', () => {
       const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//chaim//donate//HE', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-        'UID:chaim-taxyear-2026@mesivta1.github.io', 'DTSTAMP:20261217T000000Z',
+        'UID:chaim-taxyear-2026@trumot.chimb.org', 'DTSTAMP:20261217T000000Z',
         'DTSTART:20261229T080000Z', 'DTEND:20261229T083000Z',
         'SUMMARY:תרומה לפני סוף שנת המס (כ"א טבת)',
         'DESCRIPTION:תרומה עד סוף שנת המס מזכה ב־35% זיכוי ממס הכנסה. ' + SHARE_URL,
@@ -306,7 +306,7 @@
   }
 
   // ---------- שליחה לחבר ----------
-  const SHARE_URL = 'https://mesivta1.github.io/chaim/';
+  const SHARE_URL = 'https://trumot.chimb.org/';
   const SHARE_TEXT = 'מצאתי מחשבון שמראה בחצי דקה כמה מס חוזר על כל התרומות של השנה. שווה לבדוק לפני סוף שנת המס (כ"א טבת):';
   function setupSharebox() {
     const box = document.querySelector('.sharebox');
