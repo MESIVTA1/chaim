@@ -96,8 +96,55 @@
     });
   }
 
-  // ---------- מחשבון הזיכוי ----------
+  // ---------- הסימולטור: מה התרומה עושה ----------
   const calc = { amount: 1000, monthly: false };
+  const BASKET = 540;                                     // סל "שבת מברכים" חודשי למשפחה
+  const RANGE = { once: [100, 50000], monthly: [50, 5000] };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // מספר שרץ אל הערך החדש
+  function tween(el, to, suffix = ' ₪') {
+    if (!el) return;
+    const from = el._v == null ? to : el._v;
+    el._v = to;
+    if (reduceMotion || from === to) { el.textContent = Math.round(to).toLocaleString('en-US') + suffix; return; }
+    const t0 = performance.now(), dur = 450;
+    cancelAnimationFrame(el._raf);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString('en-US') + suffix;
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+
+  function basketsHTML(n, frac, max, svg) {
+    const full = Math.min(n, max);
+    let h = '';
+    for (let i = 0; i < full; i++) h += `<span class="bk is-on" style="--i:${i}">${svg}<span class="bk__lit">${svg}</span></span>`;
+    if (n > max) h += `<span class="bk bk--more">+${(n - max).toLocaleString('en-US')}</span>`;
+    else if (frac > 0.02) h += `<span class="bk is-part" style="--i:${full};--h:${Math.round((1 - frac) * 100)}%">${svg}<span class="bk__lit">${svg}</span></span>`;
+    return h;
+  }
+
+  // משמש גם את המחשבון האישי: התרומה במונחים של סלים למשפחות
+  window.ChaimImpact = {
+    basket: BASKET,
+    text(a) {
+      const n = Math.floor(a / BASKET), pct = Math.round((a / BASKET - n) * 100);
+      if (!n) return `כ־${Math.max(1, Math.round(a / BASKET * 100))}% מסל "שבת מברכים" חודשי למשפחה`;
+      let t = n === 1 ? 'סל "שבת מברכים" חודשי אחד למשפחה' : `<b class="num">${n.toLocaleString('en-US')}</b> סלי "שבת מברכים" חודשיים למשפחות`;
+      if (n >= 24) t += `, שנה שלמה של סלים ל־<b class="num">${Math.floor(n / 12).toLocaleString('en-US')}</b> משפחות`;
+      else if (n >= 12) t += ', שנה שלמה של סלים למשפחה אחת';
+      else if (pct >= 10) t += `, ועוד ${pct}% מהסל הבא`;
+      return '= ' + t;
+    },
+    baskets(a, max) {
+      const box = $('sim-baskets');
+      const svg = box ? box.dataset.bk : '';
+      return basketsHTML(Math.floor(a / BASKET), a / BASKET - Math.floor(a / BASKET), max, svg);
+    }
+  };
 
   function setupCalc() {
     const input = $('calc-input');
@@ -105,22 +152,56 @@
     const pills = document.querySelectorAll('.calc__pick .pill');
     const modes = document.querySelectorAll('.calc__mode .mode');
     const card = document.querySelector('.calc__card');
+    const range = $('sim-range');
+    const box = $('sim-baskets');
+    const svg = box.dataset.bk;
+    const ringNet = $('ring-net'), ringBack = $('ring-back'), ring = card.querySelector('.sim__ring');
+    const C = 2 * Math.PI * 50;
+    ringBack.style.strokeDasharray = `${C * CREDIT} ${C}`;
+    ringNet.style.strokeDasharray = `${C * (1 - CREDIT)} ${C}`;
+    ringNet.style.strokeDashoffset = `${-C * CREDIT}`;
+    let lastN = -1;
 
-    function render() {
+    const lims = () => RANGE[calc.monthly ? 'monthly' : 'once'];
+    function nice(v) { const r = v < 1000 ? 10 : v < 5000 ? 50 : v < 20000 ? 100 : 500; return Math.round(v / r) * r; }
+    function fromRange(t) { const [lo, hi] = lims(); return nice(lo * Math.pow(hi / lo, t / 1000)); }
+    function toRange(v) { const [lo, hi] = lims(); return Math.max(0, Math.min(1000, Math.round(1000 * Math.log(Math.max(v, lo) / lo) / Math.log(hi / lo)))); }
+    function paintRange() { range.style.setProperty('--fill', (range.value / 10) + '%'); }
+
+    function render(fromSlider) {
       const a = calc.amount;
-      $('out-give').textContent = fmt(a);
-      $('out-fam').textContent = fmt(a);
-      $('out-back').textContent = fmt(a * CREDIT);
-      $('out-net').textContent = fmt(a * (1 - CREDIT));
+      tween($('out-give'), a);
+      tween($('out-fam'), a); tween($('out-fam2'), a);
+      tween($('out-back'), a * CREDIT);
+      tween($('out-net'), a * (1 - CREDIT)); tween($('out-net2'), a * (1 - CREDIT));
       $('calc-btn-sum').textContent = fmt(a);
       $('calc-btn').href = nedUrl({ amount: a, monthly: calc.monthly });
       card.classList.toggle('is-monthly', calc.monthly);
       $('calc-note').hidden = !calc.monthly;
       pills.forEach(p => p.classList.toggle('is-on', toNum(p.dataset[calc.monthly ? 'monthly' : 'once']) === a));
+      if (!fromSlider) { range.value = toRange(a); paintRange(); }
+      // הסלים
+      const n = Math.floor(a / BASKET), max = window.innerWidth < 700 ? 30 : 48;
+      if (n !== lastN || !fromSlider) {
+        box.innerHTML = a ? basketsHTML(n, a / BASKET - n, max, svg) : '';
+        lastN = n;
+      } else {
+        const part = box.querySelector('.is-part');
+        if (part) part.style.setProperty('--h', Math.round((1 - (a / BASKET - n)) * 100) + '%');
+      }
+      let t = a ? window.ChaimImpact.text(a) : 'בחר סכום, ותראה מה הוא עושה';
+      if (calc.monthly && a) {
+        const y = Math.floor(a * 12 / BASKET);
+        t = 'בכל חודש ' + t + (y ? `. בשנה: <b class="num">${y.toLocaleString('en-US')}</b> סלים` : '');
+      }
+      $('sim-famtxt').innerHTML = t;
+      if (!reduceMotion) { ring.classList.remove('is-draw'); void ring.getBoundingClientRect(); ring.classList.add('is-draw'); }
     }
 
     function labelPills() {
       pills.forEach(p => { p.textContent = fmt(toNum(p.dataset[calc.monthly ? 'monthly' : 'once'])); });
+      const [lo, hi] = lims();
+      $('sim-min').textContent = fmt(lo); $('sim-max').textContent = fmt(hi);
     }
 
     pills.forEach(p => p.addEventListener('click', () => {
@@ -136,8 +217,16 @@
       const def = [...pills].find(p => p.classList.contains('is-def')) || pills[1];
       calc.amount = toNum(def.dataset[calc.monthly ? 'monthly' : 'once']);
       input.value = calc.amount.toLocaleString('en-US');
+      lastN = -1;
       render();
     }));
+
+    range.addEventListener('input', () => {
+      paintRange();
+      calc.amount = fromRange(+range.value);
+      input.value = calc.amount.toLocaleString('en-US');
+      render(true);
+    });
 
     input.addEventListener('input', () => {
       calc.amount = Math.min(toNum(input.value), 9999999);
@@ -147,7 +236,35 @@
 
     pills[1].classList.add('is-def');
     calc.amount = toNum(input.value);
+    labelPills();
     render();
+  }
+
+  // ---------- לשוניות המחשבון האישי ----------
+  function showTab(name, focus) {
+    document.querySelectorAll('.tools__tab').forEach(t => { const on = t.dataset.tab === name; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('.tools__pane').forEach(p => { const on = p.id === 'pane-' + name; p.hidden = !on; p.classList.toggle('is-on', on); });
+    if (focus) $('tab-' + name).focus();
+  }
+  function setupTabs() {
+    const tabs = [...document.querySelectorAll('.tools__tab')];
+    if (!tabs.length) return;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => showTab(t.dataset.tab));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+        if (d) { e.preventDefault(); showTab(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+      });
+    });
+    // קישור לתוך לשונית סגורה פותח אותה
+    const openFor = hash => {
+      const el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+      const pane = el && el.closest('.tools__pane');
+      if (pane) showTab(pane.id.replace('pane-', ''));
+    };
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute('href')); }, true);
+    window.ChaimTabs = { openFor };
+    openFor(location.hash);
   }
 
   // ---------- מחשבון זכאות ----------
@@ -436,6 +553,7 @@
   function init() {
     syncPacks();
     setupCalc();
+    setupTabs();
     setupWiz();
     setupBack();
     setupCalendar();

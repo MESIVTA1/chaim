@@ -815,3 +815,135 @@ p{text-wrap:pretty}
 @media (max-width:640px){.plan__send{padding:16px 14px}.plan__sendrow .btn{flex:1 1 100%}}
 .plan__consent{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;width:fit-content}
 .plan__consent input{width:20px;height:20px;accent-color:var(--blue);flex:none;cursor:pointer}
+
+/* ===================== הסימולטור: מה התרומה עושה ===================== */
+.sim{position:relative;z-index:2;padding:90px 0 70px}
+.sim .sim__card{max-width:1120px;margin-inline:auto;padding:0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);overflow:hidden;border-radius:34px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-card)}
+.sim__ctrl{padding:40px 40px 34px;display:flex;flex-direction:column;gap:18px}
+.sim__ctrl .calc__mode{margin:0 auto}
+.sim__amount{text-align:center;display:grid;gap:2px}
+.sim__lbl{font-weight:800;color:var(--muted);font-size:17px}
+.sim__lbl .per,.sim__foot .per{display:none}
+.calc__card.is-monthly .per{display:inline}
+.sim__big{font-weight:900;font-size:clamp(52px,6.4vw,82px);line-height:1;color:var(--ink);letter-spacing:-.01em}
+
+/* פס הגרירה */
+.sim__range{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:999px;margin:6px 0 0;cursor:pointer;
+  background:linear-gradient(to left,var(--accent-2),var(--accent) var(--fill,50%),color-mix(in srgb,var(--blue) 10%,#fff) var(--fill,50%));
+  box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 18%,transparent)}
+.sim__range::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--accent-light) 35%,var(--accent) 70%,var(--accent-2));border:4px solid var(--ink);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 35%,transparent);transition:transform .15s}
+.sim__range::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--accent-light) 35%,var(--accent) 70%,var(--accent-2));border:4px solid var(--ink);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 35%,transparent)}
+.sim__range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.sim__range:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.sim__scale{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:var(--muted)}
+.sim__drag{font-size:13px;letter-spacing:.08em;color:var(--gold-text);display:flex;align-items:center;gap:6px}
+.sim__drag::before,.sim__drag::after{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+.sim__pick{margin:0;gap:8px}
+.sim__pick .pill{font-size:16px;min-height:42px;padding:8px 16px}
+.sim__pick .calc__other{min-height:42px}
+.sim__pick .calc__other input{width:90px;font-size:18px}
+
+/* הבמה: מה קורה לכסף */
+.sim__stage{position:relative;padding:36px 38px 30px;color:#fff;display:flex;flex-direction:column;gap:22px;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--blue) 85%,var(--accent) 15%),transparent 60%),linear-gradient(160deg,var(--blue),var(--ink) 70%)}
+.sim__stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1px,transparent 1.5px);background-size:22px 22px;opacity:.35;mask-image:linear-gradient(to bottom,#000,transparent 70%)}
+.sim__stage>*{position:relative;z-index:1}
+.sim__famhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sim__famhead span{font-weight:800;color:color-mix(in srgb,#fff 78%,var(--accent))}
+.sim__famhead b{font-size:clamp(30px,3.4vw,42px);font-weight:900;color:#fff;line-height:1}
+.sim__famhead em{font-style:normal;font-weight:900;font-size:14px;color:var(--ink);background:linear-gradient(135deg,var(--accent-light),var(--accent));border-radius:999px;padding:3px 12px}
+.sim__baskets{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:8px;margin-top:14px;min-height:44px}
+.bk{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.bk svg{width:100%;height:100%;fill:none;stroke:color-mix(in srgb,#fff 22%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bk__lit{position:absolute;inset:0;clip-path:inset(var(--h,0%) 0 0 0);transition:clip-path .45s ease}
+.bk__lit svg{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 26%,transparent);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 45%,transparent))}
+.bk.is-on{animation:bkPop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i) * 18ms)}
+.bk--more{border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);font-weight:900;font-size:14px;direction:ltr;aspect-ratio:auto;padding:4px 6px;grid-column:span 2}
+@keyframes bkPop{from{transform:scale(.3) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.sim__famtxt{margin-top:12px;font-size:17px;font-weight:700;color:color-mix(in srgb,#fff 86%,var(--accent));min-height:2.4em}
+.sim__famtxt b{color:var(--accent);font-weight:900}
+
+.sim__split{display:flex;align-items:center;gap:26px;padding-top:20px;border-top:1px solid color-mix(in srgb,#fff 14%,transparent)}
+.sim__ringbox{position:relative;width:150px;flex:none}
+.sim__ring{width:100%;display:block;transform:rotate(-90deg) scaleY(-1)}
+.sim__ring circle{fill:none;stroke-width:13}
+.sim__r0{stroke:color-mix(in srgb,#fff 8%,transparent)}
+.sim__rnet{stroke:color-mix(in srgb,#fff 88%,var(--accent))}
+.sim__rback{stroke:var(--accent);stroke-linecap:butt;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 55%,transparent))}
+.sim__ring.is-draw .sim__rback{animation:ringBack .7s ease both}
+.sim__ring.is-draw .sim__rnet{animation:ringNet .7s ease both}
+@keyframes ringBack{from{stroke-dasharray:0 400}}
+@keyframes ringNet{from{opacity:.25}}
+.sim__ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.sim__ringtxt span{font-size:13px;font-weight:800;color:color-mix(in srgb,#fff 70%,var(--accent))}
+.sim__ringtxt b{font-size:24px;font-weight:900;color:#fff}
+.sim__legend{list-style:none;display:grid;gap:10px;flex:1;min-width:0}
+.sim__legend li{display:flex;align-items:center;gap:10px;font-weight:700;color:color-mix(in srgb,#fff 80%,var(--accent))}
+.sim__legend i{width:14px;height:14px;border-radius:4px;flex:none;background:color-mix(in srgb,#fff 88%,var(--accent))}
+.sim__legend .is-gold i{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.sim__legend .is-fam i{background:transparent;border:2px solid var(--accent)}
+.sim__legend span{flex:1}
+.sim__legend b{font-size:20px;font-weight:900;color:#fff;white-space:nowrap}
+.sim__legend .is-gold b{color:var(--accent)}
+.sim__mult{text-align:center;font-weight:800;font-size:17px;color:color-mix(in srgb,#fff 82%,var(--accent));background:color-mix(in srgb,#fff 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:16px;padding:10px 14px}
+.sim__mult b{font-size:24px;color:var(--accent);font-weight:900;margin-inline-start:4px}
+
+.sim__foot{grid-column:1/-1;padding:24px 40px 30px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:center}
+.sim__foot .btn--block{max-width:560px;width:100%}
+.sim__foot .altpay{width:100%;max-width:560px;margin:0}
+.sim__fine{font-size:15px;color:var(--muted);text-align:center;max-width:720px}
+.sim__fine a{color:var(--gold-text);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sim__foot .paymethods,.sim__foot .secure{margin:0}
+
+@media (max-width:900px){
+  .sim{padding:64px 0 50px}
+  .sim .sim__card{grid-template-columns:1fr;border-radius:26px}
+  .sim__ctrl{padding:26px 18px 22px;gap:14px}
+  .sim__stage{padding:26px 18px 22px;gap:18px}
+  .sim__foot{padding:20px 18px 24px}
+  .sim__ringbox{width:120px}
+  .sim__ringtxt b{font-size:20px}
+  .sim__split{gap:16px}
+  .sim__legend b{font-size:17px}
+  .sim__legend li{font-size:15px;gap:8px}
+  .sim__baskets{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px}
+}
+
+/* ===================== המחשבון האישי: לשוניות ===================== */
+.tools{margin-top:6px}
+.tools__tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.tools__tab{font:inherit;display:flex;align-items:center;gap:12px;text-align:start;padding:14px 16px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.tools__tab:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tools__ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--yellow) 18%,#fff);color:var(--gold-text);font-size:20px}
+.tools__t{display:grid;gap:2px;min-width:0}
+.tools__t b{font-weight:900;font-size:17px;line-height:1.2}
+.tools__t small{font-size:13px;font-weight:700;color:var(--muted)}
+.tools__tab.is-on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-pop)}
+.tools__tab.is-on .tools__ic{background:linear-gradient(135deg,var(--accent-light),var(--accent));color:var(--ink)}
+.tools__tab.is-on small{color:color-mix(in srgb,#fff 75%,var(--accent))}
+.tools__pane.is-on{animation:paneIn .35s ease both}
+.tools__pane>*+*{margin-top:22px}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:900px){
+  .tools__tabs{grid-template-columns:1fr 1fr;gap:8px}
+  .tools__tab{padding:10px 12px;gap:10px;border-radius:16px}
+  .tools__ic{width:36px;height:36px;border-radius:11px;font-size:17px}
+  .tools__t b{font-size:15px}
+  .tools__t small{font-size:12px}
+}
+
+/* המחשבון האישי: התוצאה במונחי סלים */
+.plan__impact{margin-top:12px;border-radius:20px;padding:16px 18px;color:#fff;background:linear-gradient(150deg,var(--blue),var(--ink));display:grid;gap:10px}
+.plan__impact p{font-weight:700;color:color-mix(in srgb,#fff 86%,var(--accent))}
+.plan__impact p b{color:var(--accent);font-weight:900}
+.plan__bks{display:flex;flex-wrap:wrap;gap:6px}
+.plan__bks .bk{width:30px}
+.plan__bks .bk--more{width:auto;grid-column:auto}
+
+@media (prefers-reduced-motion:reduce){.bk.is-on,.tools__pane.is-on,.sim__ring.is-draw circle{animation:none}.bk__lit{transition:none}}
+.sim__ctrl{justify-content:center}
+@media (max-width:560px){
+  .sim__split{flex-direction:column;align-items:stretch}
+  .sim__ringbox{width:132px;align-self:center}
+  .sim__legend li{font-size:16px}
+}

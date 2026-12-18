@@ -267,6 +267,7 @@
     // ממלאים גם את המחשבון החודשי: ההכנסה השנתית מחולקת ל־12 חודשים
     if (window.ChaimPlan && incY) window.ChaimPlan.fillMonthly(incY / 12);
     const to = document.getElementById(window.ChaimPlan && incY ? 'plan' : 'wiz');
+    if (window.ChaimTabs) window.ChaimTabs.openFor('#' + to.id);
     to.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   window.addEventListener('pagehide', () => { if (ocrWorker) { ocrWorker.terminate(); digWorker.terminate(); } });

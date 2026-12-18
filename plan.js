@@ -135,11 +135,20 @@
       const best = B && B.maxDon > A.maxDon ? B : A;
       window.ChaimWiz.apply({ income: best.income, taxPaid: best.tax, prev, donation: suggest, tax: best.biz && !best.sal ? 'self' : 'salary' });
     }
+    let impact = '';
+    if (window.ChaimImpact) {
+      const backNow = totalBack ? Math.min(suggest * CREDIT, prev > 0 ? roomBack : totalBack) : 0;
+      impact = `<div class="plan__impact">
+        <div class="plan__bks" aria-hidden="true">${window.ChaimImpact.baskets(suggest, 24)}</div>
+        <p>תרומה של <b class="num">${fmt(suggest)}</b> ${window.ChaimImpact.text(suggest)}.${backNow ? ` אחרי הזיכוי היא עולה ${B ? 'לכם' : 'לך'} בפועל <b class="num">${fmt(suggest - backNow)}</b>.` : ''}</p>
+      </div>`;
+    }
     out.innerHTML = `
       <div class="plan__big">
         <div><span>אפשר לתרום השנה עם זיכוי מלא עד</span><b class="num">${fmt(prev > 0 ? room : totalMaxDon)}</b></div>
         <div class="is-gold"><span>וזה מה שיחזור ${B ? 'אליכם' : 'אליך'}</span><b class="num">${fmt(prev > 0 ? roomBack : totalBack)}</b></div>
       </div>
+      ${impact}
       <div class="plan__cards">${cards}</div>
       <p class="plan__advice">${advice}</p>
       ${`<a class="btn btn--gold" data-ned data-amount="${suggest}" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218"><span>לתרומה של <b class="num">${fmt(suggest)}</b> לחיים בכבוד</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`}`;
