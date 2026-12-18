@@ -947,3 +947,73 @@ p{text-wrap:pretty}
   .sim__ringbox{width:132px;align-self:center}
   .sim__legend li{font-size:16px}
 }
+
+/* ===================== מתכנן התרומה (המחשבון המתקדם) ===================== */
+.pl{margin-top:14px;border-radius:26px;padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(110% 80% at 100% 0%,color-mix(in srgb,var(--blue) 80%,var(--accent) 20%),transparent 60%),linear-gradient(160deg,var(--blue),var(--ink) 70%)}
+.pl::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1px,transparent 1.5px);background-size:22px 22px;opacity:.3;mask-image:linear-gradient(to bottom,#000,transparent 60%)}
+.pl>*{position:relative;z-index:1}
+.pl.is-in{animation:paneIn .45s ease both}
+.pl__head{text-align:center;margin-bottom:14px}
+.pl__tag{display:inline-block;font-size:13px;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--accent-light),var(--accent));border-radius:999px;padding:3px 14px}
+.pl__head h4{font-family:var(--font-head);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin-top:8px}
+.pl__head h4 em{font-style:normal;color:var(--accent)}
+.pl__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center}
+.pl__gauge{position:relative;max-width:300px;width:100%;margin-inline:auto}
+.pl__gauge svg{width:100%;display:block;overflow:visible}
+.pl__gauge path{fill:none;stroke-width:16;stroke-linecap:round}
+.pl__arc0{stroke:color-mix(in srgb,#fff 10%,transparent)}
+.pl__arcp{stroke:color-mix(in srgb,#fff 40%,transparent);stroke-dasharray:0 100;transition:stroke-dasharray .35s ease}
+.pl__arc{stroke:url(#plg);stroke-dasharray:0 100;transition:stroke-dasharray .35s ease;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 50%,transparent))}
+.pl__dot{fill:#fff;stroke:var(--accent-2);stroke-width:4;transition:cx .35s ease,cy .35s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.pl.is-over .pl__arc{animation:plGlow 1.4s ease-in-out infinite alternate}
+.pl.is-full .pl__dot,.pl.is-over .pl__dot{fill:var(--accent)}
+@keyframes plGlow{to{filter:drop-shadow(0 0 14px var(--accent))}}
+.pl__gtxt{position:absolute;inset:auto 0 6%;text-align:center;display:grid;line-height:1.05}
+.pl__gtxt b{font-size:clamp(34px,4vw,46px);font-weight:900;color:#fff}
+.pl__gtxt span{font-size:14px;font-weight:800;color:color-mix(in srgb,#fff 72%,var(--accent))}
+.pl.is-over .pl__gtxt span{color:var(--accent)}
+.pl__glabels{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:color-mix(in srgb,#fff 65%,var(--accent));margin-top:4px;text-align:center}
+.pl__glabels b{color:var(--accent);font-size:14px}
+.pl__ctrl{display:grid;gap:8px;text-align:center}
+.pl__lbl{font-weight:800;color:color-mix(in srgb,#fff 75%,var(--accent))}
+.pl__big{font-size:clamp(40px,5vw,60px);font-weight:900;line-height:1;color:#fff}
+.pl__range{background:linear-gradient(to left,var(--accent-2),var(--accent) var(--fill,50%),color-mix(in srgb,#fff 14%,transparent) var(--fill,50%))}
+.pl .sim__scale{color:color-mix(in srgb,#fff 60%,var(--accent))}
+.pl .sim__drag{color:var(--accent)}
+.pl__snap{font:inherit;font-weight:800;font-size:15px;justify-self:center;margin-top:4px;padding:8px 16px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--accent) 70%,transparent);background:transparent;color:var(--accent);cursor:pointer;transition:background .2s}
+.pl__snap:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pl__bars{display:grid;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid color-mix(in srgb,#fff 14%,transparent)}
+.pl__rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;color:color-mix(in srgb,#fff 80%,var(--accent));margin-bottom:7px}
+.pl__rl b{font-size:20px;font-weight:900;color:#fff;white-space:nowrap}
+.pl__rl s{font-size:15px;font-weight:700;color:color-mix(in srgb,#fff 50%,transparent);margin-inline-end:6px}
+.pl__track{height:16px;border-radius:999px;background:color-mix(in srgb,#fff 10%,transparent);display:flex;overflow:hidden}
+.pl__track i{height:100%;transition:width .35s ease}
+.pl__tax{background:color-mix(in srgb,#fff 82%,var(--accent))}
+.pl__back{background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 6px,var(--accent-2) 6px,var(--accent-2) 12px);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.pl__row small{display:block;margin-top:6px;font-size:15px;font-weight:700;color:color-mix(in srgb,#fff 78%,var(--accent))}
+.pl__row small b{color:var(--accent);font-weight:900}
+.pl__seg--0{background:var(--accent)}
+.pl__seg--1{background:color-mix(in srgb,#fff 82%,var(--accent))}
+.pl__seg--over{background:repeating-linear-gradient(45deg,color-mix(in srgb,#fff 25%,transparent),color-mix(in srgb,#fff 25%,transparent) 5px,transparent 5px,transparent 10px)}
+.pl__keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;font-weight:700;color:color-mix(in srgb,#fff 78%,var(--accent))}
+.pl__key{display:inline-flex;align-items:center;gap:6px}
+.pl__key i{width:12px;height:12px;border-radius:3px}
+.pl__key--0 i{background:var(--accent)}
+.pl__key--1 i{background:color-mix(in srgb,#fff 82%,var(--accent))}
+.pl__key--over i{background:color-mix(in srgb,#fff 30%,transparent)}
+.pl__key b{color:#fff}
+.pl .plan__bks,.pl__bks{display:flex;flex-wrap:wrap;gap:5px;min-height:30px}
+.pl__bks .bk{width:26px}
+.pl__bks .bk--more{width:auto;font-size:13px}
+.pl__msg{margin-top:16px;text-align:center;font-weight:800;font-size:16px;color:#fff;background:color-mix(in srgb,#fff 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:16px;padding:10px 14px}
+.pl__msg b{color:var(--accent)}
+.pl.is-over .pl__msg{border-color:var(--accent)}
+@media (max-width:760px){
+  .pl{padding:20px 14px 18px;border-radius:22px}
+  .pl__top{grid-template-columns:1fr;gap:14px}
+  .pl__gauge{max-width:250px}
+  .pl__rl b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.pl.is-in,.pl.is-over .pl__arc{animation:none}.pl__arc,.pl__arcp,.pl__dot,.pl__track i{transition:none}}
+.pl__key[hidden]{display:none}

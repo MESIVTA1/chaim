@@ -135,14 +135,7 @@
       const best = B && B.maxDon > A.maxDon ? B : A;
       window.ChaimWiz.apply({ income: best.income, taxPaid: best.tax, prev, donation: suggest, tax: best.biz && !best.sal ? 'self' : 'salary' });
     }
-    let impact = '';
-    if (window.ChaimImpact) {
-      const backNow = totalBack ? Math.min(suggest * CREDIT, prev > 0 ? roomBack : totalBack) : 0;
-      impact = `<div class="plan__impact">
-        <div class="plan__bks" aria-hidden="true">${window.ChaimImpact.baskets(suggest, 24)}</div>
-        <p>תרומה של <b class="num">${fmt(suggest)}</b> ${window.ChaimImpact.text(suggest)}.${backNow ? ` אחרי הזיכוי היא עולה ${B ? 'לכם' : 'לך'} בפועל <b class="num">${fmt(suggest - backNow)}</b>.` : ''}</p>
-      </div>`;
-    }
+    const impact = '<div class="pl" id="pl"></div>';
     out.innerHTML = `
       <div class="plan__big">
         <div><span>אפשר לתרום השנה עם זיכוי מלא עד</span><b class="num">${fmt(prev > 0 ? room : totalMaxDon)}</b></div>
@@ -151,7 +144,130 @@
       ${impact}
       <div class="plan__cards">${cards}</div>
       <p class="plan__advice">${advice}</p>
-      ${`<a class="btn btn--gold" data-ned data-amount="${suggest}" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218"><span>לתרומה של <b class="num">${fmt(suggest)}</b> לחיים בכבוד</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`}`;
+      ${`<a class="btn btn--gold" id="plan-donate" data-ned data-amount="${suggest}" href="https://www.matara.pro/nedarimplus/online/?mosad=7000218"><span>לתרומה של <b class="num">${fmt(suggest)}</b> לחיים בכבוד</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`}`;
+    const nm = k => B ? root.querySelector(`[data-name="${k}"]`).textContent : 'אתה';
+    planner({ people: (B ? [['a', A], ['b', B]] : [['a', A]]).map(([k, x]) => ({ name: nm(k), maxDon: x.maxDon, maxBack: x.maxBack, tax: x.tax })), prev, couple: !!B, suggest });
+  }
+
+
+  // ---------- מתכנן התרומה: מד תקרה, פס גרירה, המס שיורד והסלים שמצטברים ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function planner(ctx) {
+    const box = $('pl');
+    if (!box) return;
+    // הסדר: קודם על שם מי שהתקרה שלו גדולה יותר. מה שכבר נתרם השנה נכנס קודם.
+    const ppl = ctx.people.slice().sort((x, y) => y.maxDon - x.maxDon);
+    const caps = ppl.map(x => x.maxBack > 0 ? x.maxDon : 0);
+    let pv = ctx.prev;
+    const free = caps.map(c => { const u = Math.min(c, pv); pv -= u; return c - u; });
+    const room = free.reduce((a, b) => a + b, 0);
+    const taxAll = ppl.reduce((a, x) => a + x.tax, 0);
+    const usedPrev = caps.reduce((a, c) => a + c, 0) - room;
+    const capTotal = caps.reduce((a, c) => a + c, 0);
+    const top = Math.max(1000, Math.round((room > 0 ? room * 1.3 : 20000) / 100) * 100);
+    const step = 10;
+    const bk = window.ChaimImpact;
+
+    box.innerHTML = `
+      <div class="pl__head"><span class="pl__tag">מתכנן התרומה</span>
+        <h4>גרור, ותראה איך התרומה שלך <em>משנה את התמונה</em></h4></div>
+      <div class="pl__top">
+        <div class="pl__gauge">
+          <svg viewBox="0 0 220 128" aria-hidden="true">
+            <defs><linearGradient id="plg" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#B88E46"/><stop offset="1" stop-color="#F1DDB0"/></linearGradient></defs>
+            <path class="pl__arc0" d="M200 112 A90 90 0 0 0 20 112" pathLength="100"/>
+            <path class="pl__arcp" id="pl-arcp" d="M200 112 A90 90 0 0 0 20 112" pathLength="100"/>
+            <path class="pl__arc" id="pl-arc" d="M200 112 A90 90 0 0 0 20 112" pathLength="100"/>
+            <circle class="pl__dot" id="pl-dot" r="9" cx="200" cy="112"/>
+          </svg>
+          <div class="pl__gtxt"><b class="num" id="pl-pct">0%</b><span id="pl-gl">מהזיכוי של השנה</span></div>
+          <div class="pl__glabels"><span>0</span><span>התקרה שלך<br><b class="num">${fmt(capTotal)}</b></span></div>
+        </div>
+        <div class="pl__ctrl">
+          <span class="pl__lbl">${ctx.couple ? 'תורמים' : 'אני תורם'} השנה</span>
+          <b class="pl__big num" id="pl-d">0 ₪</b>
+          <input class="sim__range pl__range" id="pl-range" type="range" min="0" max="${top}" step="${step}" value="${Math.min(ctx.suggest, top)}" aria-label="סכום התרומה השנה, גוררים כדי לשנות">
+          <div class="sim__scale" aria-hidden="true"><span class="num">0 ₪</span><span class="sim__drag">גרור</span><span class="num">${fmt(top)}</span></div>
+          ${room > 0 ? `<button type="button" class="pl__snap" id="pl-snap">להגיע בדיוק לתקרה: <b class="num">${fmt(room)}</b></button>` : ''}
+        </div>
+      </div>
+      <div class="pl__bars">
+        <div class="pl__row"><div class="pl__rl"><span>מס הכנסה ${ctx.couple ? 'שלכם' : 'שלך'} השנה</span><b><s class="num" id="pl-t0">${fmt(taxAll)}</s> <span class="num" id="pl-t1">${fmt(taxAll)}</span></b></div>
+          <div class="pl__track"><i class="pl__tax" id="pl-tax"></i><i class="pl__back" id="pl-back"></i></div>
+          <small id="pl-tsub"></small></div>
+        ${ctx.couple ? `<div class="pl__row"><div class="pl__rl"><span>על שם מי הקבלה</span><b id="pl-who"></b></div>
+          <div class="pl__track pl__track--split">${ppl.map((x, i) => `<i class="pl__seg pl__seg--${i}" id="pl-seg${i}"></i>`).join('')}<i class="pl__seg pl__seg--over" id="pl-segx"></i></div>
+          <div class="pl__keys">${ppl.map((x, i) => `<span class="pl__key pl__key--${i}"><i></i>${x.name}: <b class="num" id="pl-k${i}">0 ₪</b></span>`).join('')}<span class="pl__key pl__key--over"><i></i>בלי זיכוי השנה: <b class="num" id="pl-kx">0 ₪</b></span></div></div>` : ''}
+        <div class="pl__row"><div class="pl__rl"><span>מגיע למשפחות</span><b class="num" id="pl-f">0 ₪</b></div>
+          <div class="pl__bks" id="pl-bks" aria-hidden="true"></div>
+          <small id="pl-fsub"></small></div>
+      </div>
+      <p class="pl__msg" id="pl-msg" aria-live="polite"></p>`;
+
+    const range = $('pl-range'), arc = $('pl-arc'), arcp = $('pl-arcp'), dot = $('pl-dot');
+    let lastN = -1;
+    function show() {
+      const d = +range.value;
+      range.style.setProperty('--fill', (d / top * 100) + '%');
+      // חלוקה לפי הסדר, עד התקרה של כל אחד
+      let rest = d;
+      const alloc = free.map(f => { const u = Math.min(f, rest); rest -= u; return u; });
+      const over = rest;
+      const eligible = ctx.prev + d >= MIN_YEAR;
+      const back = eligible ? ppl.reduce((a, x, i) => a + Math.min(alloc[i] * CREDIT, Math.max(0, x.maxBack - (caps[i] - free[i]) * CREDIT)), 0) : 0;
+      const usedNow = d - over;
+      const pct = capTotal ? Math.min(100, (usedPrev + usedNow) / capTotal * 100) : 0;
+      const pPrev = capTotal ? usedPrev / capTotal * 100 : 0;
+      $('pl-d').textContent = fmt(d);
+      arcp.style.strokeDasharray = `${pPrev} 100`;
+      arc.style.strokeDasharray = `${pct} 100`;
+      const ang = Math.PI * pct / 100;
+      dot.setAttribute('cx', (110 + 90 * Math.cos(ang)).toFixed(1));
+      dot.setAttribute('cy', (112 - 90 * Math.sin(ang)).toFixed(1));
+      box.classList.toggle('is-over', over > 0);
+      box.classList.toggle('is-full', over === 0 && room > 0 && room - usedNow < step);
+      $('pl-pct').textContent = capTotal ? Math.round(pct) + '%' : '0%';
+      $('pl-gl').textContent = capTotal ? (over > 0 ? 'מעבר לתקרה' : 'מהזיכוי של השנה') : 'אין מס לקזז השנה';
+      // המס
+      let t1 = Math.max(0, taxAll - back);
+      if (t1 < step * CREDIT) t1 = 0; // עיגול: בתקרה המס מתאפס
+      $('pl-t1').textContent = fmt(t1);
+      $('pl-t0').hidden = back <= 0;
+      $('pl-tax').style.width = taxAll ? (t1 / taxAll * 100) + '%' : '0%';
+      $('pl-back').style.width = taxAll ? (back / taxAll * 100) + '%' : '0%';
+      $('pl-tsub').innerHTML = back > 0 ? `<b class="num">${fmt(back)}</b> חוזרים ${ctx.couple ? 'אליכם' : 'אליך'}, והתרומה עולה בפועל <b class="num">${fmt(d - back)}</b>` : (taxAll ? 'גרור כדי לראות איך המס יורד' : '');
+      // בני זוג
+      if (ctx.couple) {
+        alloc.forEach((u, i) => { $('pl-seg' + i).style.width = d ? (u / d * 100) + '%' : '0%'; $('pl-k' + i).textContent = fmt(u); });
+        $('pl-segx').style.width = d ? (over / d * 100) + '%' : '0%';
+        $('pl-kx').textContent = fmt(over);
+        $('pl-kx').closest('.pl__key').hidden = over <= 0;
+        $('pl-who').textContent = alloc[1] > 0 ? `קודם ${ppl[0].name}, ואחר כך ${ppl[1].name}` : `הכל על שם ${ppl[0].name}`;
+      }
+      // המשפחות
+      $('pl-f').textContent = fmt(d);
+      const n = Math.floor(d / 540);
+      if (bk && n !== lastN) { $('pl-bks').innerHTML = bk.baskets(d, window.innerWidth < 700 ? 18 : 30); lastN = n; }
+      $('pl-fsub').innerHTML = bk && d ? bk.text(d) : '';
+      // ההודעה
+      let m;
+      if (!capTotal) m = 'לפי הנתונים לא משולם מס הכנסה השנה, ולכן הזיכוי לא יחזיר כסף. התרומה עדיין מגיעה במלואה למשפחות.';
+      else if (!d) m = 'גרור את הפס, ותראה כמה מהתקרה שלך התרומה מנצלת.';
+      else if (!eligible) m = `הזיכוי מתחיל כשסך התרומות בשנה עולה על ${MIN_YEAR} ₪.`;
+      else if (over > 0) m = `<b class="num">${fmt(over)}</b> מעבר לתקרה לא יזכו השנה בזיכוי. לפי כל זכות, סכום שעובר את התקרה עובר לשלוש שנות המס הבאות, והתרומה כולה מגיעה למשפחות.`;
+      else if (room - usedNow < step) m = 'בדיוק בתקרה: כל שקל מהתרומה מזכה בזיכוי המלא.';
+      else m = `נשאר עוד <b class="num">${fmt(room - usedNow)}</b> שאפשר לתרום השנה עם זיכוי מלא, ויחזירו עוד <b class="num">${fmt((room - usedNow) * CREDIT)}</b>.`;
+      $('pl-msg').innerHTML = m;
+      // כפתור התרומה והשליחה למייל לפי הסכום שנבחר
+      const btn = $('plan-donate');
+      if (btn && d >= 1) { btn.dataset.amount = d; btn.querySelector('b').textContent = fmt(d); }
+      if (last) last.amount = d || last.amount;
+    }
+    range.addEventListener('input', show);
+    const snap = $('pl-snap');
+    if (snap) snap.addEventListener('click', () => { range.value = Math.floor(room / step) * step; show(); });
+    show();
+    if (!reduce) box.classList.add('is-in');
   }
 
   function setCouple(v) {
@@ -171,6 +287,7 @@
   buildMonths();
   root.addEventListener('input', e => {
     const t = e.target;
+    if (t.closest('.pl') || t.closest('#plan-send')) return;
     if (t.matches('[data-m], [data-mono], [data-biz], #plan-prev')) { const v = toNum(t.value); t.value = v ? Math.round(v).toLocaleString('en-US') : ''; }
     render();
   });
