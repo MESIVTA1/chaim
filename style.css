@@ -1017,3 +1017,67 @@ p{text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){.pl.is-in,.pl.is-over .pl__arc{animation:none}.pl__arc,.pl__arcp,.pl__dot,.pl__track i{transition:none}}
 .pl__key[hidden]{display:none}
+
+/* ===================== טופס המחשבון המתקדם: שכבה חזותית ===================== */
+.prail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;margin:14px auto 4px}
+.prail i{height:6px;border-radius:999px;background:color-mix(in srgb,var(--blue) 10%,#fff);transition:background .4s}
+.prail i.is-on{background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.pstep{display:flex;align-items:center;gap:12px;margin:22px 0 12px;text-align:start}
+.plan__head .pstep{justify-content:center;margin:16px 0 10px}
+.pstep b{display:block;font-weight:900;font-size:18px;color:var(--ink);line-height:1.2}
+.pstep small{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.pstep__n{position:relative;width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;color:var(--ink);background:#fff;border:2px solid color-mix(in srgb,var(--accent) 55%,#fff);transition:background .3s,border-color .3s,transform .3s}
+.pstep__n em{font-style:normal;transition:opacity .2s}
+.pstep__n .ico{position:absolute;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1);color:var(--ink);stroke-width:3}
+.pstep.is-done .pstep__n{background:linear-gradient(135deg,var(--accent-light),var(--accent));border-color:var(--accent);transform:scale(1.04)}
+.pstep.is-done .pstep__n em{opacity:0}
+.pstep.is-done .pstep__n .ico{opacity:1;transform:none}
+
+/* משכורת: פס גרירה וסכומים מהירים */
+.sal{display:grid;gap:10px;margin-top:10px;max-width:420px}
+.sal[hidden]{display:none}
+.sal__range{height:12px}
+.sal__range::-webkit-slider-thumb{width:30px;height:30px;border-width:3px}
+.sal__range::-moz-range-thumb{width:26px;height:26px;border-width:3px}
+.sal__chips{display:flex;flex-wrap:wrap;gap:6px}
+.sal__chip{font:inherit;font-weight:800;font-size:14px;direction:ltr;padding:5px 12px;border-radius:999px;border:1px solid var(--soft-line,var(--line));background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.sal__chip:hover{border-color:var(--accent)}
+.sal__chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.sal__yr{font-size:14.5px;font-weight:700;color:var(--muted)}
+.sal__yr b{color:var(--ink);font-weight:900;font-size:17px}
+
+/* מדרגות מס */
+.brk{margin-top:14px;padding:12px 12px 10px;border-radius:16px;background:color-mix(in srgb,var(--blue) 5%,#fff);border:1px solid color-mix(in srgb,var(--blue) 10%,#fff)}
+.brk[hidden]{display:none}
+.brk__bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.brk__bar i{position:relative;height:30px;border-radius:9px;background:color-mix(in srgb,var(--blue) 8%,#fff);display:grid;place-items:center;transition:background .35s,transform .35s}
+.brk__bar i span{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);direction:ltr}
+.brk__bar i.is-on{background:color-mix(in srgb,var(--yellow) 45%,#fff)}
+.brk__bar i.is-on span{color:var(--ink)}
+.brk__bar i.is-cur{background:linear-gradient(135deg,var(--accent-light),var(--accent));transform:translateY(-3px);box-shadow:0 6px 14px color-mix(in srgb,var(--accent-2) 35%,transparent)}
+.brk__bar i.is-cur::after{content:"";position:absolute;bottom:-7px;width:0;height:0;border:5px solid transparent;border-top-color:var(--accent)}
+.brk small{display:block;margin-top:9px;font-size:14px;font-weight:700;color:var(--muted)}
+.brk small b{color:var(--ink);font-weight:900}
+
+/* נקודות זיכוי בצ'יפים */
+.ptchips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.ptchips i{font-style:normal;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft,var(--bg));color:var(--muted)}
+.ptchips i.is-k{background:color-mix(in srgb,var(--yellow) 22%,#fff);color:var(--gold-text)}
+.ptchips i.is-x{background:var(--ink);color:var(--accent)}
+.plan__ptsum b{transition:color .2s}
+
+/* ילדים */
+.plan__ksum{margin:-2px 0 10px;font-size:15px;font-weight:700;color:var(--muted)}
+.plan__ksum b{color:var(--gold-text);font-weight:900}
+.plan__kid{transition:box-shadow .25s,transform .25s,background .25s;border:1.5px solid transparent}
+.plan__kid.is-on{border-color:var(--accent);background:color-mix(in srgb,var(--yellow) 10%,#fff);box-shadow:0 8px 18px color-mix(in srgb,var(--accent-2) 18%,transparent);transform:translateY(-2px)}
+.plan__kid.is-on>span{color:var(--ink)}
+.kdots{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;min-height:10px}
+.kdots i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent-light),var(--accent-2));animation:bkPop .35s cubic-bezier(.2,1.4,.4,1) both}
+.plan__kid.is-on .plan__step button[data-kstep="1"]{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+@media (max-width:640px){
+  .pstep{margin:18px 0 10px}
+  .brk__bar i{height:26px}
+  .brk__bar i span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.kdots i{animation:none}.pstep__n,.pstep__n .ico,.brk__bar i,.plan__kid{transition:none}}

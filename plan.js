@@ -67,11 +67,98 @@
     return { income, sal, biz, filled, points, tax, maxBack, maxDon: maxBack / CREDIT };
   }
 
+
+  // ---------- שכבה חזותית לטופס: שלבים, פס משכורת, מדרגות מס, ילדים ונקודות ----------
+  const RATES = BRACKETS.map(([, r]) => Math.round(r * 100));
+  const SAL_MAX = 40000;
+  const SAL_CHIPS = [8000, 12000, 16000, 22000, 30000];
+  const ICO_OK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  function stepH(n, t, sub) {
+    return `<div class="pstep" data-pstep="${n}"><span class="pstep__n"><em>${n}</em>${ICO_OK}</span><div><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+  }
+  function buildVisual() {
+    const head = root.querySelector('.plan__head');
+    head.querySelector('.plan__p0').insertAdjacentHTML('afterend', `<div class="prail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`);
+    head.querySelector('.plan__mode').insertAdjacentHTML('beforebegin', stepH(1, 'למי החישוב'));
+    root.querySelector('.plan__people').insertAdjacentHTML('beforebegin', stepH(2, 'ההכנסה', 'גוררים, בוחרים סכום מוכן, או מקלידים'));
+    root.querySelector('.plan__kids').insertAdjacentHTML('beforebegin', stepH(3, 'ילדים ונקודות זיכוי', 'לא חובה, אבל משפר את הדיוק'));
+    root.querySelector('.plan__prev').insertAdjacentHTML('beforebegin', stepH(4, 'מה כבר תרמתם השנה', 'לא חובה. ככה יודעים כמה נשאר עם זיכוי'));
+    ['a', 'b'].forEach(p => {
+      const mono = root.querySelector(`[data-mono="${p}"]`).closest('.plan__mono');
+      mono.insertAdjacentHTML('afterend', `<div class="sal" data-sal="${p}">
+        <input type="range" class="sim__range sal__range" data-salr="${p}" min="0" max="${SAL_MAX}" step="250" value="0" aria-label="ברוטו חודשי, גוררים כדי לשנות">
+        <div class="sal__chips">${SAL_CHIPS.map(v => `<button type="button" class="sal__chip" data-salc="${p}" data-v="${v}">${v.toLocaleString('en-US')}</button>`).join('')}</div>
+        <div class="sal__yr">בשנה: <b class="num" data-saly="${p}">0 ₪</b></div>
+      </div>`);
+      root.querySelector(`[data-person="${p}"] .plan__pts`).insertAdjacentHTML('beforebegin', `<div class="brk" data-brk="${p}" hidden>
+        <div class="brk__bar">${RATES.map(r => `<i><span>${r}%</span></i>`).join('')}</div>
+        <small data-brkt="${p}"></small></div>`);
+      const ps = root.querySelector(`[data-pts-show="${p}"]`);
+      ps.insertAdjacentHTML('afterend', `<span class="ptchips" data-ptchips="${p}"></span>`);
+    });
+    root.querySelectorAll('.plan__kid').forEach(k => k.insertAdjacentHTML('beforeend', '<span class="kdots" aria-hidden="true"></span>'));
+    root.querySelector('.plan__kids .plan__lbl').insertAdjacentHTML('afterend', '<p class="plan__ksum" data-ksum></p>');
+  }
+  function bracketOf(income) { for (let i = 0; i < BRACKETS.length; i++) if (income <= BRACKETS[i][0]) return i; return BRACKETS.length - 1; }
+  function visual(A, B) {
+    [['a', A], ['b', B]].forEach(([p, x]) => {
+      if (!x) return;
+      const el = pel(p);
+      const mono = root.querySelector(`[data-mono="${p}"]`);
+      const r = root.querySelector(`[data-salr="${p}"]`);
+      const mv = toNum(mono.value);
+      if (document.activeElement !== r) r.value = Math.min(SAL_MAX, mv);
+      r.style.setProperty('--fill', (r.value / SAL_MAX * 100) + '%');
+      root.querySelector(`[data-sal="${p}"]`).hidden = el.dataset.detail === '1';
+      root.querySelectorAll(`[data-salc="${p}"]`).forEach(c => c.classList.toggle('is-on', +c.dataset.v === mv));
+      root.querySelector(`[data-saly="${p}"]`).textContent = fmt(x.sal);
+      const brk = root.querySelector(`[data-brk="${p}"]`);
+      brk.hidden = !(x.income > 0);
+      if (x.income > 0) {
+        const bi = bracketOf(x.income);
+        brk.querySelectorAll('.brk__bar i').forEach((s, i) => { s.classList.toggle('is-on', i <= bi); s.classList.toggle('is-cur', i === bi); });
+        root.querySelector(`[data-brkt="${p}"]`).innerHTML = `ההכנסה מגיעה למדרגת מס של <b>${RATES[bi]}%</b> · מס הכנסה בערך <b class="num">${fmt(x.tax)}</b> בשנה`;
+      }
+    });
+    // ילדים
+    let nk = 0, mom = 0, dad = 0;
+    root.querySelectorAll('[data-kid]').forEach(inp => {
+      const n = toNum(inp.value); nk += n;
+      const [m, d] = KIDS[inp.dataset.kid]; mom += n * m; dad += n * d;
+      const card = inp.closest('.plan__kid');
+      card.classList.toggle('is-on', n > 0);
+      card.querySelector('.kdots').innerHTML = '<i></i>'.repeat(Math.min(n, 10));
+    });
+    root.querySelector('[data-ksum]').innerHTML = nk
+      ? `<b class="num">${nk}</b> ${nk === 1 ? 'ילד' : 'ילדים'} · <b class="num">+${mom.toLocaleString('en-US')}</b> נקודות לאם${dad ? `, <b class="num">+${dad.toLocaleString('en-US')}</b> לאב` : ''}`
+      : 'אין ילדים בגילים האלה? אפשר לדלג';
+    // שלבים
+    const done = {
+      1: true,
+      2: A.income > 0 || !!(B && B.income > 0),
+      3: nk > 0 || [...root.querySelectorAll('[data-extra], [data-ptotal]')].some(i => toNum(i.value) > 0),
+      4: toNum($('plan-prev').value) > 0
+    };
+    root.querySelectorAll('[data-pstep]').forEach(s => s.classList.toggle('is-done', !!done[s.dataset.pstep]));
+    root.querySelectorAll('.prail i').forEach((i, k) => i.classList.toggle('is-on', !!done[k + 1]));
+  }
+
   function showPoints() {
     ['a', 'b'].forEach(p => {
       const el = root.querySelector(`[data-pts-show="${p}"]`); if (!el) return;
       const exact = toNum(root.querySelector(`[data-ptotal="${p}"]`).value) > 0;
       el.textContent = personPoints(p).toLocaleString('en-US');
+      const chips = root.querySelector(`[data-ptchips="${p}"]`);
+      if (chips) {
+        if (exact) chips.innerHTML = '<i class="is-x">מהתלוש</i>';
+        else {
+          const fem = root.querySelector(`[data-sex="${p}"].is-on`)?.dataset.v === 'f';
+          let kp = 0;
+          for (const [k, [m, d]] of Object.entries(KIDS)) kp += toNum(root.querySelector(`[data-kid="${k}"]`).value) * (fem ? m : d);
+          const ex = toNum(root.querySelector(`[data-extra="${p}"]`).value);
+          chips.innerHTML = '<i>תושב 2.25</i>' + (fem ? '<i>אישה 0.5</i>' : '') + (kp ? `<i class="is-k">ילדים ${kp.toLocaleString('en-US')}</i>` : '') + (ex ? `<i class="is-k">נוספות ${ex.toLocaleString('en-US')}</i>` : '');
+        }
+      }
       root.querySelector(`[data-pts-src="${p}"]`).textContent = exact ? 'לפי המספר מהתלוש' : 'לפי הפרטים שמילאתם';
       root.querySelector(`[data-person="${p}"]`).classList.toggle('is-exact', exact);
     });
@@ -80,6 +167,7 @@
   function render() {
     showPoints();
     const A = person('a'), B = couple ? person('b') : null;
+    visual(A, B);
     const prev = toNum($('plan-prev').value);
     const out = $('plan-out');
     const sendBox = $('plan-send');
@@ -285,13 +373,17 @@
   }
 
   buildMonths();
+  buildVisual();
   root.addEventListener('input', e => {
     const t = e.target;
     if (t.closest('.pl') || t.closest('#plan-send')) return;
+    if (t.matches('[data-salr]')) { const m = root.querySelector(`[data-mono="${t.dataset.salr}"]`); m.value = +t.value ? (+t.value).toLocaleString('en-US') : ''; render(); return; }
     if (t.matches('[data-m], [data-mono], [data-biz], #plan-prev')) { const v = toNum(t.value); t.value = v ? Math.round(v).toLocaleString('en-US') : ''; }
     render();
   });
   root.addEventListener('click', e => {
+    const sc = e.target.closest('[data-salc]');
+    if (sc) { root.querySelector(`[data-mono="${sc.dataset.salc}"]`).value = (+sc.dataset.v).toLocaleString('en-US'); render(); return; }
     const m = e.target.closest('[data-mode-p]');
     if (m) { setCouple(m.dataset.modeP === 'couple'); return; }
     const src = e.target.closest('[data-src]');
