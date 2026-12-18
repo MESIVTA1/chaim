@@ -166,6 +166,7 @@
 
   function render() {
     showPoints();
+    saveState();
     const A = person('a'), B = couple ? person('b') : null;
     visual(A, B);
     const prev = toNum($('plan-prev').value);
@@ -358,6 +359,61 @@
     if (!reduce) box.classList.add('is-in');
   }
 
+
+  // ---------- שמירה במכשיר: הנתונים מחכים לתורם כשהוא חוזר לדף (רק בדפדפן שלו, לא נשלח לשום מקום) ----------
+  const KEY = 'chaim-plan-v1';
+  let restoring = false, saveT = 0;
+  const fields = () => [...root.querySelectorAll('input[type="text"]')].filter(i => !i.closest('.pl') && !i.closest('#plan-send'));
+  const keyOf = i => i.id ? 'id:' + i.id : Object.entries(i.dataset).map(([k, v]) => k + ':' + v)[0];
+  function saveState() {
+    if (restoring) return;
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      try {
+        const vals = {};
+        fields().forEach(i => { if (i.value) vals[keyOf(i)] = i.value; });
+        if (!Object.keys(vals).length) { localStorage.removeItem(KEY); return; }
+        const st = { couple, vals, sex: {}, src: {}, detail: {} };
+        ['a', 'b'].forEach(p => {
+          st.sex[p] = root.querySelector(`[data-sex="${p}"].is-on`)?.dataset.v;
+          const el = pel(p);
+          st.src[p] = { sal: el.dataset.sal !== '0', biz: el.dataset.biz === '1' };
+          st.detail[p] = el.dataset.detail === '1';
+        });
+        localStorage.setItem(KEY, JSON.stringify(st));
+      } catch (e) { /* מצב פרטי: בלי שמירה */ }
+    }, 350);
+  }
+  function restoreState() {
+    let st;
+    try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
+    if (!st || !st.vals) return false;
+    restoring = true;
+    if (st.couple) setCouple(true);
+    ['a', 'b'].forEach(p => {
+      if (st.sex && st.sex[p]) root.querySelectorAll(`[data-sex="${p}"]`).forEach(b => b.classList.toggle('is-on', b.dataset.v === st.sex[p]));
+      const src = st.src && st.src[p];
+      if (src) ['sal', 'biz'].forEach(k => {
+        const on = !!src[k], b = root.querySelector(`[data-src="${p}"][data-v="${k}"]`);
+        b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+        pel(p).dataset[k] = on ? '1' : '0';
+        root.querySelector(`[data-${k === 'sal' ? 'salbox' : 'bizbox'}="${p}"]`).hidden = !on;
+      });
+    });
+    fields().forEach(i => { const v = st.vals[keyOf(i)]; if (v != null) i.value = v; });
+    ['a', 'b'].forEach(p => { if (st.detail && st.detail[p]) root.querySelector(`[data-more="${p}"]`).click(); });
+    restoring = false;
+    const bar = document.createElement('div');
+    bar.className = 'plan__back';
+    bar.innerHTML = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>החזרנו את הנתונים מהביקור הקודם שלך. הם שמורים רק במכשיר הזה.</span><button type="button" data-reset>להתחיל מחדש</button>`;
+    root.querySelector('.plan__head').after(bar);
+    bar.querySelector('[data-reset]').addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch (e) { }
+      location.hash = 'plan'; location.reload();
+    });
+    return true;
+  }
+
   function setCouple(v) {
     couple = v;
     root.classList.toggle('is-couple', v);
@@ -466,5 +522,6 @@
       render();
     }
   };
+  restoreState();
   render();
 })();

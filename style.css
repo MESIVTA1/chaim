@@ -1081,3 +1081,35 @@ p{text-wrap:pretty}
   .brk__bar i span{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.kdots i{animation:none}.pstep__n,.pstep__n .ico,.brk__bar i,.plan__kid{transition:none}}
+
+/* ===================== הסימולטור: מה הסכום שווה בכל מסלול ===================== */
+.sim__eq{grid-column:1/-1;padding:24px 40px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--yellow) 12%,#fff),#fff);border-top:1px solid var(--line)}
+.sim__eqh{text-align:center;font-weight:900;font-size:18px;color:var(--ink);margin-bottom:14px}
+.sim__eqgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.eq{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 12px 14px;text-align:center;display:grid;justify-items:center;gap:2px;box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 7%,transparent);transition:transform .25s}
+.eq:hover{transform:translateY(-3px)}
+.eq__ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:var(--ink);background:linear-gradient(135deg,var(--accent-light),var(--accent));margin-bottom:6px}
+.eq__n{font-family:var(--font-body);font-weight:900;font-size:clamp(30px,3.2vw,40px);line-height:1;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.eq__l{font-weight:900;font-size:16px;color:var(--gold-text);line-height:1.25}
+.eq small{font-size:13px;font-weight:700;color:var(--muted);line-height:1.3}
+.sim__goal{margin-top:16px}
+.sim__goalt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;color:var(--ink);font-size:15.5px;margin-bottom:7px}
+.sim__goalt small{color:var(--muted);font-weight:700;font-size:13px}
+.sim__goalt b{font-weight:900;font-size:20px;color:var(--gold-text);white-space:nowrap}
+.sim__goalbar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--blue) 9%,#fff);overflow:hidden}
+.sim__goalbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .45s ease;margin-inline-start:0}
+.sim__goal.is-done .sim__goalbar i{background:linear-gradient(90deg,var(--blue),var(--accent))}
+@media (max-width:900px){
+  .sim__eq{padding:20px 14px 18px}
+  .sim__eqgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .eq{padding:12px 8px 10px;border-radius:16px}
+  .eq__ic{width:36px;height:36px;font-size:18px;border-radius:11px}
+  .eq__l{font-size:14.5px}
+  .eq small{font-size:12px}
+}
+/* שחזור נתונים מהביקור הקודם */
+.plan__back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 auto 14px;max-width:760px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--yellow) 16%,#fff);border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);font-size:15px;font-weight:700;color:var(--ink);animation:paneIn .4s ease both}
+.plan__back .ico{color:var(--gold-text)}
+.plan__back span{flex:1;min-width:200px}
+.plan__back button{font:inherit;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.plan__back button:hover{background:var(--ink);color:var(--accent)}

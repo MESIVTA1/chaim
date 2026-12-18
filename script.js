@@ -146,6 +146,56 @@
     }
   };
 
+
+  // ---------- מה הסכום שווה בכל מסלול (הסכומים נלקחים מכרטיסי המסלולים, שנערכים בניהול) ----------
+  const EQ_ICO = {
+    p1: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 9h18l-1.8 10.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/><path d="M8 9l4-6 4 6"/></svg>',
+    p2: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M8 8c-2-3 1-5 4 0 3-5 6-3 4 0"/></svg>',
+    p4: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    p5: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>'
+  };
+  function packInfo(id) {
+    const amt = document.querySelector(`[data-edit="${id}.amount"]`);
+    const tx = document.querySelector(`[data-edit="${id}.tx"]`);
+    return { amount: amt ? toNum(amt.textContent) : 0, tx: tx ? tx.textContent : '' };
+  }
+  // מספר קריא: ½, 1½, 2, 12
+  function niceCount(c) {
+    if (c >= 20) return Math.floor(c).toLocaleString('en-US');
+    const w = Math.floor(c), r = c - w;
+    const fr = r >= .875 ? [1, ''] : r >= .71 ? [0, '¾'] : r >= .6 ? [0, '⅔'] : r >= .41 ? [0, '½'] : r >= .29 ? [0, '⅓'] : r >= .2 ? [0, '¼'] : [0, ''];
+    const whole = w + fr[0];
+    if (!whole && !fr[1]) return Math.max(1, Math.round(c * 100)) + '%';
+    return (whole ? whole : '') + fr[1];
+  }
+  function renderEq(a, monthly) {
+    const grid = $('sim-eq');
+    if (!grid) return;
+    $('sim-eqh').textContent = monthly ? 'בשנה של הוראת קבע, התרומה שלך נותנת:' : 'בסכום הזה אתה נותן:';
+    if (monthly) a *= 12;
+    const p1 = packInfo('p1'), p2 = packInfo('p2'), p3 = packInfo('p3'), p4 = packInfo('p4'), p5 = packInfo('p5');
+    const moms = +(p4.tx.match(/(\d+)\s*אמהות/) || [, 10])[1] || 10;
+    const fams3 = +(p3.tx.match(/(\d+)\s*משפחות/) || [, 18])[1] || 18;
+    const items = [];
+    if (p1.amount) { const c = a / p1.amount; items.push(['p1', niceCount(c), c <= 1.2 ? 'סל שבת מברכים' : 'סלי שבת מברכים', 'סל חודשי מלא למשפחה']); }
+    if (p2.amount) { const c = a / p2.amount; items.push(['p2', niceCount(c), c <= 1.2 ? 'סל פסח מלא' : 'סלי פסח מלאים', 'לקמחא דפסחא, למשפחה אחת']); }
+    if (p4.amount) { const c = a / (p4.amount / moms); items.push(['p4', niceCount(c), c <= 1.2 ? 'חודש תמיכה לאם' : 'חודשי תמיכה לאמהות', 'במסלול לב ללב, לאם ולילדיה']); }
+    if (p5.amount) {
+      const c = a / p5.amount;
+      if (c >= 1) items.push(['p5', niceCount(c), c <= 1.2 ? 'משפחה לשנה שלמה' : 'משפחות לשנה שלמה', 'סלים וחלוקות חג כל השנה']);
+      else if (c * 12 >= 1) { const m = Math.round(c * 12); items.push(['p5', String(m), m === 1 ? 'חודש של משפחה' : 'חודשים של משפחה', 'מתוך "שותף לשנה שלמה"']); }
+      else { const dd = Math.max(1, Math.round(c * 365)); items.push(['p5', String(dd), dd === 1 ? 'יום של משפחה' : 'ימים של משפחה', 'מתוך "שותף לשנה שלמה"']); }
+    }
+    grid.innerHTML = items.map(([id, n, label, sub]) => `<div class="eq eq--${id}"><span class="eq__ic" aria-hidden="true">${EQ_ICO[id]}</span><b class="eq__n">${n}</b><span class="eq__l">${label}</span><small>${sub}</small></div>`).join('');
+    // היעד: פרנס קמחא דפסחא
+    const goal = $('sim-goal');
+    if (p3.amount) {
+      const pct = Math.min(100, a / p3.amount * 100);
+      goal.innerHTML = `<div class="sim__goalt"><span>${monthly ? 'בשנה של הוראת קבע, ' : ''}בדרך ל"פרנס קמחא דפסחא" <small>(סלי פסח ל־${fams3} משפחות)</small></span><b class="num">${pct >= 100 ? 'הגעת!' : Math.round(pct) + '%'}</b></div><div class="sim__goalbar"><i style="width:${pct}%"></i></div>`;
+      goal.classList.toggle('is-done', pct >= 100);
+    } else goal.innerHTML = '';
+  }
+
   function setupCalc() {
     const input = $('calc-input');
     if (!input) return;
@@ -195,6 +245,7 @@
         t = 'בכל חודש ' + t + (y ? `. בשנה: <b class="num">${y.toLocaleString('en-US')}</b> סלים` : '');
       }
       $('sim-famtxt').innerHTML = t;
+      renderEq(a, calc.monthly);
       if (!reduceMotion) { ring.classList.remove('is-draw'); void ring.getBoundingClientRect(); ring.classList.add('is-draw'); }
     }
 

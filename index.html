@@ -17,13 +17,13 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/gevald.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261218i">
+<link rel="stylesheet" href="style.css?v=20261218k">
 <script>document.documentElement.classList.add('js');</script>
-<script src="config.js?v=20261218i"></script>
-<script src="content.js?v=20261218i" defer></script>
-<script src="slip.js?v=20261218i" defer></script>
-<script src="plan.js?v=20261218i" defer></script>
-<script src="script.js?v=20261218i" defer></script>
+<script src="config.js?v=20261218k"></script>
+<script src="content.js?v=20261218k" defer></script>
+<script src="slip.js?v=20261218k" defer></script>
+<script src="plan.js?v=20261218k" defer></script>
+<script src="script.js?v=20261218k" defer></script>
 </head>
 <body>
 
@@ -146,6 +146,12 @@
           </ul>
         </div>
         <p class="sim__mult">כל שקל שעולה לך, שווה למשפחות <b class="num">1.54 ₪</b></p>
+      </div>
+
+      <div class="sim__eq" aria-live="polite">
+        <p class="sim__eqh" id="sim-eqh">בסכום הזה אתה נותן:</p>
+        <div class="sim__eqgrid" id="sim-eq"></div>
+        <div class="sim__goal" id="sim-goal"></div>
       </div>
 
       <div class="sim__foot">
@@ -286,7 +292,7 @@
         <ul class="slip__priv">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv1" data-label="תלוש, פרטיות 1">הקובץ נקרא רק בתוך הטלפון או המחשב שלך</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv2" data-label="תלוש, פרטיות 2">לא נשלח לשום שרת, ולא נשמר אצל אף אחד</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv3" data-label="תלוש, פרטיות 3">סוגרים את הדף, והכל נמחק</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-edit="slip.priv3" data-label="תלוש, פרטיות 3">הקובץ עצמו לא נשמר בשום מקום</span></li>
         </ul>
       </div>
       <div class="slip__box">
@@ -756,8 +762,8 @@
   <div>
   <p><b>מידע אישי:</b> בדף אין כלי מעקב או פרסום.</p>
   <p><b>התשלום:</b> טופס התרומה הוא של נדרים פלוס, והוא נפתח בתוך הדף. הפרטים שממלאים בו, כמו שם, תעודת זהות, מייל ואמצעי תשלום, עוברים ישירות לנדרים פלוס, לצורך הסליקה והפקת הקבלה. הם לא נשמרים בדף הזה.</p>
-  <p><b>קורא התלוש:</b> הקובץ נקרא בתוך הדפדפן, במכשיר שלך. הוא לא נשלח לשום שרת ולא נשמר אצל אף אחד. הנתונים נמחקים כשסוגרים את הדף או לוחצים "נקה הכל".</p>
-  <p><b>המחשבונים:</b> המספרים שמקלידים נשארים רק בדף, ולא נשמרים.</p>
+  <p><b>קורא התלוש:</b> הקובץ נקרא בתוך הדפדפן, במכשיר שלך. הוא לא נשלח לשום שרת ולא נשמר אצל אף אחד. מה שקורא התלוש מוצא נמחק כשסוגרים את הדף או לוחצים "נקה הכל", אלא אם מעבירים אותו למחשבון המתקדם.</p>
+  <p><b>המחשבונים:</b> המספרים שמקלידים לא נשלחים לשום מקום. במחשבון המתקדם הם נשמרים רק בדפדפן במכשיר שלך, כדי שיחכו לך כשתחזור. כדי למחוק אותם, לוחצים "להתחיל מחדש" בראש המחשבון.</p>
   <p><b>שליחת החישוב למייל:</b> מי שמבקש לשלוח לעצמו את החישוב, המייל יוצא מ־<bdi dir="ltr">info@chimb.org</bdi>. הכתובת והחישוב נשמרים אצל חיים בכבוד. עדכונים נשלחים רק למי שסימן שהוא מעוניין, ובכל מייל אפשר להסיר את עצמו. אפשר גם לבקש בכל עת למחוק את הכתובת, בטלפון או במייל שלמטה.</p>
   <p><b>הסרה מרשימת התפוצה:</b> מי שמבקש הסרה, הכתובת שלו נשמרת ברשימת ההסרות, כדי שלא יקבל מאיתנו מיילים.</p>
   <p>לשאלות: <span class="num nw">03-6148001</span>, <span class="nw">info@chimb.org</span></p>
